@@ -1,6 +1,6 @@
 # GIF of Piggy 上架进度清单
 
-更新日期：2026-12-24 ｜ 当前版本：0.6.0 ｜ 产品名：**GIF of Piggy**（2026-12-24 由 GIF Hunter 更名，文件名前缀 `GIFOfPiggy`）
+更新日期：2026-12-24 ｜ 当前版本：0.6.1 ｜ 产品名：**GIF of Piggy**（2026-12-24 由 GIF Hunter 更名，文件名前缀 `GIFOfPiggy`）
 
 ---
 
@@ -17,8 +17,8 @@
 | 单一用途声明 / 远程代码声明 | `store/store-listing.md` 第四节、第六节 | ✅ 已写好 |
 | 数据披露问卷答案（收集？出售？远程代码？） | `store/store-listing.md` 第六节 | ✅ 已写好 |
 | 打包脚本 | `store/pack.py` | ✅ 已写好并跑通 |
-| 待上传的 zip 包 | `dist/gif-of-piggy-v0.6.0.zip`（57 个文件，290.9 KB） | ✅ 已生成 |
-| GitHub 仓库（扩展源码，公开） | https://github.com/monsterscoming/gif-of-piggy | ✅ 已推送 v0.6.0；Releases 页面附带 `gif-of-piggy-v0.6.0.zip` 下载：https://github.com/monsterscoming/gif-of-piggy/releases/tag/v0.6.0 |
+| 待上传的 zip 包 | `dist/gif-of-piggy-v0.6.1.zip`（59 个文件，291.4 KB，含 `_locales`） | ✅ 已生成 |
+| GitHub 仓库（扩展源码，公开） | https://github.com/monsterscoming/gif-of-piggy | ✅ 已推送 v0.6.1；最新 Release 附带 `gif-of-piggy-v0.6.1.zip`：https://github.com/monsterscoming/gif-of-piggy/releases/tag/v0.6.1 |
 | 正式图标（像素风小猪，用户提供） | `icons/icon16…256.png`（11 档尺寸），256 源稿 `store/icon-256.png` | ✅ 已按最近邻由 256 源稿生成 16/20/24/28/32/40/48/64/96/128/256 共 11 档并在 manifest 登记（原占位图弃用） |
 | 图标全套源文件（SVG、暗色版、v2/v3 归档、生成脚本、spec） | https://github.com/monsterscoming/gif-of-piggy-icon | ✅ 已上传到 GitHub（公开仓库） |
 | 界面中英文切换（设置页 → 常规 → 界面语言） | `lib/i18n.js` + 各页面 `data-i18n` | ✅ 已实现并实测（中/英初始渲染 + 设置页切换实时生效） |
@@ -50,6 +50,8 @@
 - **打赏收款码（已完成）**：已用你提供的两张收款海报裁剪出二维码本体，替换 `assets/donate/wechat.png`（507×507）与 `assets/donate/alipay.png`（713×713），只保留二维码与白边，不含海报文字与昵称。
 - 以后若换图标：用新 256 源稿按最近邻生成上述 11 档尺寸覆盖 `icons/`，再执行 `python store/pack.py` 重新打包即可。
 
+> **关于「Store listing 里加不了中文」**：2026-12-24 已修复——根因是旧包（0.6.0）没有 `_locales`，Partner Center 只能从安装包里识别出 English (United States)。0.6.1 起 `manifest.json` 带 `default_locale: "en"` + `_locales/en` / `_locales/zh_CN` 的 `ext_name` / `ext_description`，上传新包后 Store listing 会出现中文（简体）语言行。
+
 ### 2. 商店截图（已完成）
 
 4 张，均为 **1280×800** PNG，已按 4 个场景用 v0.6 像素风新版界面自动生成（无头 Edge 打开真实扩展页面渲染截图，mock 了 `chrome.*` 与示例内容）：
@@ -76,7 +78,7 @@
 
 Edge 提交流程：
 
-1. Partner Center → Edge 扩展 → 新建提交 → 上传 `dist/gif-of-piggy-v0.6.0.zip`。
+1. Partner Center → Edge 扩展 → 新建提交 → 上传 `dist/gif-of-piggy-v0.6.1.zip`（**必须 0.6.1 及以上**：旧包没有 `_locales`，商店识别不到简体中文语言，无法添加中文详情页）。
 2. 商店列表信息（名称、简短描述、详细描述、分类、语言）按 `store/store-listing.md` 第一至三节粘贴。
 3. 截图用第 2 步准备的素材，图标用替换后的正式图标。
 4. 隐私政策链接填：`https://monsterscoming.github.io/gif-of-piggy-privacy/`
@@ -99,7 +101,7 @@ Chrome 提交流程类似：Developer Dashboard → New item → 上传同一个
 - [x] `icons/` 已是正式图标（像素风小猪：256 源稿 → 16/48/128 最近邻生成）
 - [x] `assets/donate/wechat.png` 与 `assets/donate/alipay.png` 已换成真实收款码（由提供海报裁剪）
 - [ ] 设置页切换到 English / 简体中文后，popup、设置页、两个编辑器文案都正确
-- [ ] 已运行 `python store/pack.py`，`dist/gif-of-piggy-v0.6.0.zip` 为最新
+- [x] 已运行 `python store/pack.py`，`dist/gif-of-piggy-v0.6.1.zip` 为最新
 - [ ] 在浏览器里打开 https://monsterscoming.github.io/gif-of-piggy-privacy/ ，中英文都能正常显示
 - [ ] 商店文案中没有「最」「第一」「唯一」等绝对化用语
 - [x] 商店截图 4 张已准备（`store/screenshots/`，1280×800，v0.6 像素风界面）
@@ -128,5 +130,5 @@ gif-hunter/
 │   ├── icons/                # 自绘像素风线性图标（20 枚 SVG，CSS mask 方式引用）
 │   └── donate/                # 打赏收款码（wechat.png / alipay.png）
 └── dist/
-    └── gif-of-piggy-v0.6.0.zip # 商店上传包（由 pack.py 生成）
+    └── gif-of-piggy-v0.6.1.zip # 商店上传包（由 pack.py 生成）
 ```

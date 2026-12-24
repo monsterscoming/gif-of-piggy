@@ -1,0 +1,8 @@
+{
+  "ext_name": {
+    "message": "GIF of Piggy"
+  },
+  "ext_description": {
+    "message": "一键整页长截图 + 网页操作录制为 GIF/WebM。零特权（不使用 debugger）、零上传、零网络请求。"
+  }
+}

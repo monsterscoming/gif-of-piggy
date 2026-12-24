@@ -24,6 +24,7 @@ ROOT = Path(__file__).resolve().parent.parent
 # Runtime directories / files that ship inside the extension package.
 INCLUDE = [
     "manifest.json",
+    "_locales",
     "background",
     "content",
     "offscreen",
@@ -93,6 +94,25 @@ def validate(manifest: dict) -> tuple[list[str], list[str]]:
     ]:
         if rel and not (ROOT / rel).is_file():
             errors.append(f"{key} missing: {rel}")
+
+    # manifest 使用 __MSG_xxx__ 占位符时，必须带 default_locale 与对应的 _locales/<locale>/messages.json
+    if "__MSG_" in name or "__MSG_" in desc:
+        default_locale = manifest.get("default_locale")
+        if not default_locale:
+            errors.append("manifest uses __MSG_ placeholders but has no default_locale")
+        else:
+            msgs_path = ROOT / "_locales" / default_locale / "messages.json"
+            if not msgs_path.is_file():
+                errors.append(f"missing default locale messages: {msgs_path.relative_to(ROOT).as_posix()}")
+            else:
+                try:
+                    msgs = json.loads(msgs_path.read_text(encoding="utf-8"))
+                except Exception as exc:  # noqa: BLE001
+                    errors.append(f"invalid JSON in {msgs_path.name}: {exc}")
+                    msgs = {}
+                for placeholder in re.findall(r"__MSG_(\w+)__", name + " " + desc):
+                    if placeholder.lower() not in {k.lower() for k in msgs}:
+                        errors.append(f"placeholder __MSG_{placeholder}__ missing from default locale messages")
 
     permissions = manifest.get("permissions") or []
     if "debugger" in permissions:

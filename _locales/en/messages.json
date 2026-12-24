@@ -1,0 +1,8 @@
+{
+  "ext_name": {
+    "message": "GIF of Piggy"
+  },
+  "ext_description": {
+    "message": "Full-page screenshots and tab recording to GIF/WebM. No debugger permission, no uploads, no network requests."
+  }
+}

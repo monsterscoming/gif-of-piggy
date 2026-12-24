@@ -11,6 +11,8 @@ GitHub 仓库：https://github.com/monsterscoming/gif-of-piggy ｜ 隐私政策�
 4. **布局优化**：两个编辑器工具栏加分组竖分隔线、撤销/重做/清空化为图标按钮（清空为危险红）；GIF 编辑器右侧导出面板分「画质设置 / 输出设置」两组；空状态加图标引导；设置页统计卡片修复「0 成功0 失败」缺分隔符问题（改为「0 成功 · 0 失败」）。
 5. 版本号升至 0.6.0；本次不做暗色模式（列为后续可选项）。
 
+**v0.6.1 补丁（上架用）**：`manifest.json` 加入 `default_locale: "en"` 并把 `name` / `description` 改为 `__MSG_ext_name__` / `__MSG_ext_description__`，新增 `_locales/en/messages.json`（英文简短描述）与 `_locales/zh_CN/messages.json`（中文简短描述）——这样 Edge 商店（Partner Center）才能从安装包里识别出「简体中文」语言、在 Store listing 里添加中文详情页；同时英文商店页的简短描述也会显示英文。`store/pack.py` 的 `INCLUDE` 增加 `_locales` 并校验占位符是否在默认语言里有对应条目。
+
 
 **v0.5 新增（上架前功能）**：
 1. **界面中英文切换**：设置页「常规 → 界面语言」可选 跟随浏览器 / 简体中文 / English；弹窗、设置页、两个编辑器的全部文案（含状态提示、报错、导出文件名里的类型词与后缀）即时切换；已打开的编辑器/设置页通过 `chrome.storage.onChanged` 实时跟着变（`lib/i18n.js`：zh/en 词典 + `data-i18n` 静态翻译 + `t()` 动态文案 + `watchLanguage()`）。
@@ -132,6 +134,8 @@ GitHub 仓库：https://github.com/monsterscoming/gif-of-piggy ｜ 隐私政策�
 ```
 gif-hunter/
 ├── manifest.json
+├── _locales/en/messages.json  # 扩展名称/简短描述（英文，manifest 占位符 __MSG_* 引用）
+├── _locales/zh_CN/messages.json # 扩展名称/简短描述（简体中文）
 ├── background/background.js      # 调度中心：长截图/录制编排、消息路由、快捷键、待编辑截图/录制暂存
 ├── content/content-screenshot.js # 注入页面的滚动采集函数（executeScript func）
 ├── offscreen/                    # 离屏文档：canvas 拼接 + gifenc 编码 + MediaRecorder
@@ -156,7 +160,7 @@ gif-hunter/
 
 - **隐私政策（已上线）**：https://monsterscoming.github.io/gif-of-piggy-privacy/ ，仓库 https://github.com/monsterscoming/gif-of-piggy-privacy ，本地源稿 `store/privacy-policy.md` 与 `store/privacy-site/index.html`。
 - **商店文案 / 权限理由 / 数据披露答案 / 单一用途**：`store/store-listing.md`。
-- **打包**：`python store/pack.py` → 生成 `dist/gif-of-piggy-v0.6.0.zip`（只含运行时文件，自动校验 manifest 与图标引用）；GitHub Releases 同步提供下载。
+- **打包**：`python store/pack.py` → 生成 `dist/gif-of-piggy-v0.6.1.zip`（只含运行时文件，自动校验 manifest 与图标引用）；GitHub Releases 同步提供下载。
 - **图标**：`icons/` 已是正式图标（像素风小猪；256×256 源稿 `store/icon-256.png`）。图标全套源文件（SVG / 暗色版 / v2、v3 归档 / 生成脚本 / 设计说明）在 https://github.com/monsterscoming/gif-of-piggy-icon 。
 - **名称 / 商标检索报告**：`store/name-check.md`（现名 **GIF of Piggy** 经两店 + USPTO 检索无同名冲突；原名称 GIF Hunter 因 USPTO 存在同名有效注册商标 `GIFHUNTER` 已弃用，旧检索记录保留在报告后半部分）。
 - **剩余待办与提交流程**：`store/CHECKLIST.md`（当前仅剩商店截图、开发者账号注册与提审由你本人完成）。
