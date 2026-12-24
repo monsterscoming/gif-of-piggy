@@ -64,6 +64,8 @@
 - 都来自真实运行画面（演示网页内容为示例素材，非虚构功能）；`store/screenshots/` 会被 `pack.py` 自动排除，不会打进扩展包。
 - 如需换成你自己录制的画面，直接覆盖同名文件即可（记得保持 1280×800）。
 - Chrome 还要求/建议提供 440×280 的 promo 小图（可选，尚未制作）。
+- **商店 Logo**：`store/store-logo-300.png`（300×300 透明底，16×16 像素格 × 18px 重新生成，Partner Center → Store listing → 扩展徽标 上传此文件；也可用 `store/icon-256.png`）。
+- **搜索词建议**（每语言最多 7 个）：英文 `screenshot` `long screenshot` `full page screenshot` `gif recorder` `screen recorder` `gif maker` `webm`；中文 `截图` `长截图` `网页长截图` `GIF 录制` `录屏` `GIF 制作` `标注`。
 
 ### 3. 注册开发者账号（必须）
 
