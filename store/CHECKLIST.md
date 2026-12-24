@@ -18,6 +18,7 @@
 | 数据披露问卷答案（收集？出售？远程代码？） | `store/store-listing.md` 第六节 | ✅ 已写好 |
 | 打包脚本 | `store/pack.py` | ✅ 已写好并跑通 |
 | 待上传的 zip 包 | `dist/gif-of-piggy-v0.6.0.zip`（57 个文件，290.9 KB） | ✅ 已生成 |
+| GitHub 仓库（扩展源码，公开） | https://github.com/monsterscoming/gif-of-piggy | ✅ 已推送 v0.6.0；Releases 页面附带 `gif-of-piggy-v0.6.0.zip` 下载：https://github.com/monsterscoming/gif-of-piggy/releases/tag/v0.6.0 |
 | 正式图标（像素风小猪，用户提供） | `icons/icon16…256.png`（11 档尺寸），256 源稿 `store/icon-256.png` | ✅ 已按最近邻由 256 源稿生成 16/20/24/28/32/40/48/64/96/128/256 共 11 档并在 manifest 登记（原占位图弃用） |
 | 图标全套源文件（SVG、暗色版、v2/v3 归档、生成脚本、spec） | https://github.com/monsterscoming/gif-of-piggy-icon | ✅ 已上传到 GitHub（公开仓库） |
 | 界面中英文切换（设置页 → 常规 → 界面语言） | `lib/i18n.js` + 各页面 `data-i18n` | ✅ 已实现并实测（中/英初始渲染 + 设置页切换实时生效） |
