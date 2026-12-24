@@ -185,7 +185,7 @@ Edge Partner Center 与 Chrome 开发者后台都要求逐权限说明理由，�
 | 截图 2 | popup 面板（两个主按钮 + 快捷键小字 + 档位下拉） | `store/screenshots/02-popup-panel.png`（1280×800） |
 | 截图 3 | GIF 编辑器（时间轴 + 选中已有标注 + 导出区） | `store/screenshots/03-gif-editor.png`（1280×800） |
 | 截图 4 | 设置页（默认档位、命名与体积、快捷键、本地统计） | `store/screenshots/04-settings.png`（1280×800） |
-| 宣传图（可选） | 440×280 小图，文案可用「长截图 + GIF 录制，全本地完成」 | 尚未制作（可选） |
+| 宣传磁贴（已完成） | 小磁贴 440×280、大磁贴 1400×560，各含中/英两版 | `store/promo/promo-small-440x280-zh.png`、`-en.png`；`promo-large-1400x560-zh.png`、`-en.png` |
 | 图标 | ✅ 已替换为正式图标（像素风小猪；256×256 源稿 `store/icon-256.png`，已生成 16–256 共 11 档 PNG 并在 manifest 登记） | PNG，透明背景 |
 
 > 4 张截图均为 v0.6 像素风新版界面、真实页面渲染；Edge / Chrome 两店均可直接用 1280×800 规格。
