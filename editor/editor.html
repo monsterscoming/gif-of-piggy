@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title data-i18n="editor.pageTitle">GIF of Piggy · 截图标注</title>
+    <link rel="stylesheet" href="../lib/theme.css" />
+    <link rel="stylesheet" href="editor.css" />
+  </head>
+  <body>
+    <header class="toolbar">
+      <div class="brand">
+        <img src="../icons/icon24.png" alt="" class="brand-logo" />
+        <span class="px-brand" data-i18n="editor.brand">截图标注</span>
+      </div>
+
+      <div class="tool-group" role="group" aria-label="工具" data-i18n-aria-label="editor.toolsAria">
+        <button class="tool-btn active" data-tool="pen" data-icon="pen" title="画笔" data-i18n-title="tool.penTitle" data-i18n="tool.pen">画笔</button>
+        <button class="tool-btn" data-tool="rect" data-icon="rect" title="矩形框" data-i18n-title="tool.rectTitle" data-i18n="tool.rect">矩形</button>
+        <button class="tool-btn" data-tool="arrow" data-icon="arrow" title="箭头" data-i18n-title="tool.arrowTitle" data-i18n="tool.arrow">箭头</button>
+        <button class="tool-btn" data-tool="text" data-icon="text" title="文字：点击画布输入，Enter 确认" data-i18n-title="tool.textTitle" data-i18n="tool.text">文字</button>
+        <button class="tool-btn" data-tool="mosaic" data-icon="mosaic" title="马赛克：拖拽选区遮挡敏感信息" data-i18n-title="tool.mosaicTitle" data-i18n="tool.mosaic">马赛克</button>
+      </div>
+
+      <span class="divider"></span>
+
+      <div class="tool-group">
+        <label class="color-label" title="颜色" data-i18n-title="editor.colorTitle">
+          <span data-i18n="editor.color">颜色</span>
+          <input type="color" id="colorPicker" value="#ef4444" />
+        </label>
+        <label class="width-label" title="线宽" data-i18n-title="editor.widthTitle">
+          <span data-i18n="editor.width">线宽</span>
+          <input type="range" id="widthSlider" min="1" max="16" value="4" />
+          <span id="widthValue">4</span>
+        </label>
+      </div>
+
+      <span class="divider"></span>
+
+      <div class="tool-group">
+        <button id="undoBtn" class="icon-btn icon-only" data-icon="undo" title="撤销 (Ctrl+Z)" data-i18n-title="editor.undoTitle" aria-label="撤销" data-i18n-aria-label="editor.undo"></button>
+        <button id="redoBtn" class="icon-btn icon-only" data-icon="redo" title="重做 (Ctrl+Y)" data-i18n-title="editor.redoTitle" aria-label="重做" data-i18n-aria-label="editor.redo"></button>
+        <button id="clearBtn" class="icon-btn icon-only danger" data-icon="trash" title="清空标注，恢复原图" data-i18n-title="editor.clearTitle" aria-label="清空" data-i18n-aria-label="editor.clear"></button>
+      </div>
+
+      <span class="divider"></span>
+
+      <div class="tool-group" role="group" aria-label="缩放" data-i18n-aria-label="editor.zoomAria">
+        <button id="zoomOutBtn" class="icon-btn" title="缩小 (Ctrl+滚轮 / Ctrl+-)" data-i18n-title="editor.zoomOutTitle">−</button>
+        <span id="zoomLabel" class="zoom-label" title="当前缩放比例" data-i18n-title="editor.zoomLabelTitle">100%</span>
+        <button id="zoomInBtn" class="icon-btn" title="放大 (Ctrl+滚轮 / Ctrl+=)" data-i18n-title="editor.zoomInTitle">＋</button>
+        <button id="zoomFitBtn" class="icon-btn" title="整张图放进窗口" data-i18n-title="editor.zoomFitTitle" data-i18n="editor.zoomFit">适应</button>
+        <button id="zoomActualBtn" class="icon-btn" title="原始像素 100%" data-i18n-title="editor.zoomActualTitle">1:1</button>
+      </div>
+
+      <div class="tool-group spacer">
+        <span class="filename-wrap" title="下载文件名（不含 .png）" data-i18n-title="editor.filenameTitle">
+          <input id="filenameInput" class="filename-input" type="text" spellcheck="false" placeholder="文件名" data-i18n-placeholder="editor.filenamePlaceholder" />
+          <span class="filename-ext">.png</span>
+        </span>
+        <button id="copyBtn" class="icon-btn" data-icon="copy" title="复制到剪贴板" data-i18n-title="editor.copyTitle" data-i18n="editor.copy">复制</button>
+        <button id="downloadBtn" class="primary-btn" data-icon="download" title="下载 PNG" data-i18n-title="editor.downloadTitle" data-i18n="editor.download">下载</button>
+      </div>
+    </header>
+
+    <main class="canvas-area" id="canvasArea">
+      <div class="canvas-sizer" id="canvasSizer">
+        <div class="canvas-wrapper" id="canvasWrapper">
+          <canvas id="baseCanvas"></canvas>
+          <canvas id="overlayCanvas"></canvas>
+          <textarea id="textInput" class="text-input hidden" rows="1"></textarea>
+        </div>
+      </div>
+      <p id="emptyTip" class="empty-tip" data-icon="doc" data-i18n="editor.loading">正在加载截图…</p>
+    </main>
+
+    <footer class="statusbar">
+      <span id="statusMsg" data-i18n="editor.statusHint">拖拽绘制 · 文字 Enter 确认 · Ctrl+滚轮缩放</span>
+    </footer>
+
+    <script type="module" src="editor.js"></script>
+  </body>
+</html>

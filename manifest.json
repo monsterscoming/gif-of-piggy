@@ -1,0 +1,67 @@
+{
+  "manifest_version": 3,
+  "name": "GIF of Piggy",
+  "version": "0.6.0",
+  "description": "一键整页长截图 + 网页操作录制为 GIF/WebM。零特权（不使用 debugger）、零上传、零网络请求。",
+  "icons": {
+    "16": "icons/icon16.png",
+    "20": "icons/icon20.png",
+    "24": "icons/icon24.png",
+    "28": "icons/icon28.png",
+    "32": "icons/icon32.png",
+    "40": "icons/icon40.png",
+    "48": "icons/icon48.png",
+    "64": "icons/icon64.png",
+    "96": "icons/icon96.png",
+    "128": "icons/icon128.png",
+    "256": "icons/icon256.png"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "20": "icons/icon20.png",
+      "24": "icons/icon24.png",
+      "28": "icons/icon28.png",
+      "32": "icons/icon32.png",
+      "40": "icons/icon40.png",
+      "48": "icons/icon48.png",
+      "64": "icons/icon64.png",
+      "96": "icons/icon96.png",
+      "128": "icons/icon128.png",
+      "256": "icons/icon256.png"
+    }
+  },
+  "options_ui": {
+    "page": "settings/settings.html",
+    "open_in_tab": true
+  },
+  "background": {
+    "service_worker": "background/background.js",
+    "type": "module"
+  },
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "tabCapture",
+    "offscreen",
+    "downloads",
+    "storage",
+    "clipboardWrite"
+  ],
+  "commands": {
+    "capture-long-screenshot": {
+      "suggested_key": {
+        "default": "Alt+Shift+S"
+      },
+      "description": "整页长截图"
+    },
+    "toggle-recording": {
+      "suggested_key": {
+        "default": "Alt+Shift+R"
+      },
+      "description": "开始/停止录制 GIF"
+    }
+  },
+  "minimum_chrome_version": "116"
+}

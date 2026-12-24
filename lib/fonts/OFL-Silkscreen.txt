@@ -1,0 +1,13 @@
+Silkscreen Font
+Copyright (c) 2001 Jason Kottke, with Reserved Font Name Silkscreen.
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is available with a FAQ at: https://openfontlicense.org
+
+This font is distributed via Google Fonts (https://fonts.google.com/specimen/Silkscreen)
+and is bundled locally in this extension solely to keep the extension fully offline
+(no network requests), per the extension's own privacy policy. No modifications were
+made to the font files.
+
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+(Full license text: https://openfontlicense.org)

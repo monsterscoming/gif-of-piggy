@@ -1,0 +1,218 @@
+/* 令牌 / 字体 / 图标来自 ../lib/theme.css，此处只写 popup 专属布局与皮肤 */
+
+body {
+  width: 300px;
+  margin: 0;
+  padding: 14px;
+  font-size: 13px;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: var(--line) solid var(--ink);
+}
+
+.brand-mark {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.brand-logo {
+  width: 22px;
+  height: 22px;
+  image-rendering: pixelated;
+  display: block;
+}
+
+.title {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.icon-btn {
+  border: var(--line) solid var(--ink);
+  background: var(--card);
+  cursor: pointer;
+  color: var(--ink);
+  padding: 5px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  line-height: 0;
+}
+.icon-btn:hover {
+  background: var(--pig-pink-tint);
+}
+.icon-btn:active {
+  box-shadow: none;
+  transform: translate(2px, 2px);
+}
+.icon-btn.icon-only::before {
+  margin-right: 0;
+  width: 14px;
+  height: 14px;
+}
+
+.view.hidden {
+  display: none;
+}
+
+.primary-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 11px 12px;
+  margin-bottom: 10px;
+  border: var(--line-thick) solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--pig-pink);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: left;
+  box-shadow: var(--shadow-md);
+}
+.primary-btn:hover {
+  background: var(--pig-pink-deep);
+  color: #fff;
+}
+.primary-btn:active {
+  box-shadow: none;
+  transform: translate(3px, 3px);
+}
+.primary-btn:disabled {
+  background: var(--card);
+  color: var(--ink-faint);
+  border-color: var(--ink-faint);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+.primary-btn:disabled::before {
+  background-color: var(--ink-faint);
+}
+.primary-btn.danger {
+  background: var(--stop);
+  color: #fff;
+}
+.primary-btn.danger:hover {
+  background: var(--stop-deep);
+}
+
+.btn-main {
+  display: inline-flex;
+  align-items: center;
+}
+.btn-main::before {
+  width: 16px;
+  height: 16px;
+}
+
+/* 快捷键小字标注 */
+.kbd {
+  flex: 0 0 auto;
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.4;
+  padding: 2px 6px;
+  border: var(--line) solid var(--ink);
+  background: var(--card);
+  color: var(--ink);
+  font-family: var(--font-pixel), ui-monospace, monospace;
+  white-space: nowrap;
+}
+.kbd:empty {
+  display: none;
+}
+
+.advanced {
+  margin-top: 6px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.advanced label {
+  color: var(--ink-soft);
+  font-size: 12px;
+  white-space: nowrap;
+  font-weight: 600;
+}
+.advanced select {
+  flex: 1;
+  padding: 5px 6px;
+  border: var(--line) solid var(--ink);
+  border-radius: var(--radius);
+  font-size: 12px;
+  background: var(--card);
+  color: var(--ink);
+}
+.advanced select:focus {
+  outline: none;
+  box-shadow: var(--shadow-sm);
+}
+
+.tip {
+  color: var(--ink-soft);
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 4px 0 10px;
+  padding: 6px 8px;
+  background: var(--well);
+  border: var(--line) solid var(--pig-pink-light);
+}
+.tip.hidden {
+  display: none;
+}
+
+.status-msg {
+  min-height: 16px;
+  font-size: 12px;
+  color: var(--go-deep);
+  margin-top: 6px;
+  white-space: pre-wrap;
+  word-break: break-all;
+  font-weight: 600;
+}
+.status-msg.error {
+  color: var(--stop-deep);
+}
+
+.recording-indicator {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.recording-indicator .dot {
+  width: 10px;
+  height: 10px;
+  background: var(--stop);
+  border: 2px solid var(--ink);
+  animation: blink 1s infinite;
+}
+#recordTimer {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+  font-family: var(--font-pixel), monospace;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.actions {
+  margin-top: 8px;
+}

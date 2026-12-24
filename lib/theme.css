@@ -1,0 +1,155 @@
+/* ============================================================
+   GIF of Piggy — 像素风共享设计令牌
+   与 store/icon-256.png 像素小猪图标同源配色；供 popup / settings /
+   editor / gif-editor 四个页面共用。
+   本文件只负责"设计令牌 + 基础像素风重置 + 图标"，不包含任何页面
+   专属布局（布局仍在各页面自己的 css 内维护），四个页面的 <head> 里
+   都在各自页面 css 之前 link 本文件。
+   ============================================================ */
+
+@font-face {
+  font-family: "Silkscreen";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/Silkscreen-Regular.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+2000-206F, U+2190-2199;
+}
+@font-face {
+  font-family: "Silkscreen";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/Silkscreen-Bold.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+2000-206F, U+2190-2199;
+}
+
+:root {
+  /* ---- 取自像素小猪图标 (store/icon-256.png) 的基础三色 ---- */
+  --ink: #2b2128;            /* 描边 / 阴影 / 标题强调 / 正文 */
+  --ink-soft: #7a6870;       /* 次要文字（暖灰，替代冷灰 #6b7280） */
+  --ink-faint: #c9b9bf;      /* 极浅描边 / 禁用态描边 */
+
+  --pig-pink: #f28c93;       /* 猪鼻深粉：品牌主色 */
+  --pig-pink-deep: #d9636b;  /* 主色 hover/active */
+  --pig-pink-light: #ffc9d4; /* 猪脸浅粉：次级底色 / 选中态 */
+  --pig-pink-tint: #fff0f3;  /* 极浅粉：hover 底色 / 浅色卡片底 */
+
+  /* ---- 语义色：和主粉色同一饱和度区间的糖果色系 ---- */
+  --go: #6abf6e;             /* 完成 / 导出 / 成功 */
+  --go-deep: #45954b;
+  --go-tint: #eaf7e9;
+  --stop: #e2555f;           /* 录制中 / 危险 / 清空 */
+  --stop-deep: #b93a43;
+  --stop-tint: #fdecec;
+  --warn: #f2b33d;           /* 警示 / 体积预警 */
+  --warn-deep: #c98f1f;
+  --warn-tint: #fef5e3;
+
+  /* ---- 背景 / 版面 ---- */
+  --paper: #fff8f4;          /* 页面底色：暖白，带一点粉底蕴 */
+  --card: #ffffff;           /* 卡片底色 */
+  --well: #fff0f3;           /* 内凹小区域底色（空状态 / 预测框等） */
+
+  /* ---- 形状语言：像素直角 + 实线描边 + 硬投影 ---- */
+  --radius: 0px;             /* 统一直角，不用圆角 */
+  --line: 2px;                /* 标准描边宽度 */
+  --line-thick: 3px;          /* 强调描边（主按钮 / 品牌区 / 选中态） */
+  --shadow-sm: 2px 2px 0 var(--ink);
+  --shadow-md: 3px 3px 0 var(--ink);
+  --shadow-lg: 4px 4px 0 var(--ink);
+
+  --font-ui: -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-pixel: "Silkscreen";
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  font-family: var(--font-ui);
+  color: var(--ink);
+}
+
+/* ---------- 品牌字样：只用于纯拉丁字符（Logo / 数字 / 单位），
+   中文不受影响——像素字体没有 CJK 字形，浏览器会按 font fallback
+   链自动用后面的系统字体渲染中文，不会出现方块乱码 ---------- */
+.px-brand {
+  font-family: var(--font-pixel), var(--font-ui);
+  letter-spacing: 0.5px;
+}
+
+::selection {
+  background: var(--pig-pink-light);
+  color: var(--ink);
+}
+
+/* 轻量像素化滚动条（仅 webkit / 本扩展只跑在 Chromium 内核浏览器里） */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--paper); }
+::-webkit-scrollbar-thumb { background: var(--pig-pink-light); border: 2px solid var(--paper); }
+::-webkit-scrollbar-thumb:hover { background: var(--pig-pink); }
+
+/* ============================================================
+   图标系统：assets/icons/*.svg 作为 CSS mask 使用
+   用法：给元素加 class="icon" + data-icon="xxx"，图标以
+   ::before 伪元素渲染，不占用真实 DOM 子节点——哪怕 JS 之后用
+   textContent 整体覆写按钮文字，图标依然原样保留，互不影响。
+   ============================================================ */
+[data-icon] {
+  position: relative;
+}
+[data-icon]::before {
+  content: "";
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-right: 5px;
+  vertical-align: -3px;
+  background-color: currentColor;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  flex: none;
+}
+/* 仅图标、不带文字的按钮（如工具栏里的撤销/重做/清空）让图标居中、去掉右边距 */
+[data-icon].icon-only::before {
+  margin-right: 0;
+  vertical-align: -3px;
+}
+
+[data-icon="gear"]::before     { -webkit-mask-image: url("../assets/icons/gear.svg");     mask-image: url("../assets/icons/gear.svg"); }
+[data-icon="doc"]::before      { -webkit-mask-image: url("../assets/icons/doc.svg");      mask-image: url("../assets/icons/doc.svg"); }
+[data-icon="record"]::before   { -webkit-mask-image: url("../assets/icons/record.svg");   mask-image: url("../assets/icons/record.svg"); }
+[data-icon="stop"]::before     { -webkit-mask-image: url("../assets/icons/stop.svg");     mask-image: url("../assets/icons/stop.svg"); }
+[data-icon="pen"]::before      { -webkit-mask-image: url("../assets/icons/pen.svg");      mask-image: url("../assets/icons/pen.svg"); }
+[data-icon="rect"]::before     { -webkit-mask-image: url("../assets/icons/rect.svg");     mask-image: url("../assets/icons/rect.svg"); }
+[data-icon="arrow"]::before    { -webkit-mask-image: url("../assets/icons/arrow.svg");    mask-image: url("../assets/icons/arrow.svg"); }
+[data-icon="text"]::before     { -webkit-mask-image: url("../assets/icons/text.svg");     mask-image: url("../assets/icons/text.svg"); }
+[data-icon="mosaic"]::before   { -webkit-mask-image: url("../assets/icons/mosaic.svg");   mask-image: url("../assets/icons/mosaic.svg"); }
+[data-icon="undo"]::before     { -webkit-mask-image: url("../assets/icons/undo.svg");     mask-image: url("../assets/icons/undo.svg"); }
+[data-icon="redo"]::before     { -webkit-mask-image: url("../assets/icons/redo.svg");     mask-image: url("../assets/icons/redo.svg"); }
+[data-icon="trash"]::before    { -webkit-mask-image: url("../assets/icons/trash.svg");    mask-image: url("../assets/icons/trash.svg"); }
+[data-icon="pointer"]::before  { -webkit-mask-image: url("../assets/icons/pointer.svg");  mask-image: url("../assets/icons/pointer.svg"); }
+[data-icon="copy"]::before     { -webkit-mask-image: url("../assets/icons/copy.svg");     mask-image: url("../assets/icons/copy.svg"); }
+[data-icon="download"]::before { -webkit-mask-image: url("../assets/icons/download.svg"); mask-image: url("../assets/icons/download.svg"); }
+[data-icon="play"]::before     { -webkit-mask-image: url("../assets/icons/play.svg");     mask-image: url("../assets/icons/play.svg"); }
+[data-icon="pause"]::before    { -webkit-mask-image: url("../assets/icons/pause.svg");    mask-image: url("../assets/icons/pause.svg"); }
+[data-icon="crop"]::before     { -webkit-mask-image: url("../assets/icons/crop.svg");     mask-image: url("../assets/icons/crop.svg"); }
+[data-icon="restore"]::before  { -webkit-mask-image: url("../assets/icons/restore.svg");  mask-image: url("../assets/icons/restore.svg"); }
+[data-icon="heart"]::before    { -webkit-mask-image: url("../assets/icons/heart.svg");    mask-image: url("../assets/icons/heart.svg"); }
+
+/* ---------- 像素风章节小标：卡片标题前的小方块 bullet ----------
+   纯 CSS 装饰，不依赖图标文件，统一用在各页面的 h2/h3 section 标题前 */
+.px-bullet::before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 7px;
+  vertical-align: 1px;
+  background: var(--pig-pink);
+  border: 2px solid var(--ink);
+}

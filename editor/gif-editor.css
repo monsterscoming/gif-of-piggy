@@ -1,0 +1,490 @@
+/* 令牌 / 字体 / 图标来自 ../lib/theme.css，此处只写 gif-editor 页专属布局与皮肤 */
+
+html, body {
+  height: 100%;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ---------- 顶部工具栏：固定，不随任何缩放变化 ---------- */
+.toolbar {
+  flex: 0 0 auto;
+  position: relative;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  padding: 10px 14px;
+  background: var(--card);
+  border-bottom: var(--line-thick) solid var(--ink);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.brand-logo {
+  width: 20px;
+  height: 20px;
+  image-rendering: pixelated;
+  display: block;
+}
+
+.divider {
+  width: 2px;
+  align-self: stretch;
+  background: var(--ink-faint);
+  margin: 2px 0;
+}
+
+.tool-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tool-btn,
+.icon-btn {
+  border: var(--line) solid var(--ink);
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
+}
+.tool-btn:hover,
+.icon-btn:hover {
+  background: var(--pig-pink-tint);
+}
+.tool-btn:active,
+.icon-btn:active {
+  box-shadow: none;
+  transform: translate(2px, 2px);
+}
+.tool-btn.active {
+  background: var(--pig-pink);
+  color: var(--ink);
+  border-color: var(--ink);
+  box-shadow: none;
+  transform: translate(2px, 2px);
+}
+.icon-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+.icon-btn.icon-only {
+  padding: 7px;
+  line-height: 0;
+}
+.icon-btn.icon-only::before {
+  margin-right: 0;
+}
+.icon-btn.danger {
+  color: var(--stop-deep);
+  border-color: var(--stop);
+}
+.icon-btn.danger:hover {
+  background: var(--stop-tint);
+}
+
+.primary-btn {
+  border: var(--line-thick) solid var(--ink);
+  background: var(--go);
+  color: var(--ink);
+  border-radius: var(--radius);
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: var(--shadow-md);
+}
+.primary-btn:hover {
+  background: var(--go-deep);
+  color: #fff;
+}
+.primary-btn:active {
+  box-shadow: none;
+  transform: translate(3px, 3px);
+}
+.primary-btn:disabled {
+  background: var(--card);
+  color: var(--ink-faint);
+  border-color: var(--ink-faint);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.color-label,
+.width-label,
+.scope-label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+.scope-label input[type="checkbox"] {
+  margin: 0;
+  accent-color: var(--pig-pink-deep);
+}
+.color-label input[type="color"] {
+  width: 26px;
+  height: 22px;
+  border: var(--line) solid var(--ink);
+  padding: 0;
+  background: none;
+  cursor: pointer;
+}
+.width-label input[type="range"] {
+  width: 70px;
+  accent-color: var(--pig-pink-deep);
+}
+
+.zoom-label {
+  min-width: 44px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  font-family: var(--font-pixel), monospace;
+  user-select: none;
+}
+
+/* ---------- 主工作区：左侧预览 + 右侧导出设置 ---------- */
+.workspace {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+}
+
+.preview-area {
+  flex: 1 1 auto;
+  min-width: 0;
+  position: relative;
+  display: flex;
+  overflow: auto;
+  padding: 20px;
+  background: var(--paper);
+}
+
+.preview-sizer {
+  position: relative;
+  flex: 0 0 auto;
+  margin: auto;
+}
+
+.preview-wrap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: top left;
+  background: #fff;
+  border: var(--line) solid var(--ink);
+  box-shadow: var(--shadow-lg);
+}
+
+#previewCanvas,
+#overlayCanvas {
+  display: block;
+}
+#overlayCanvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  cursor: crosshair;
+}
+
+.text-input {
+  position: absolute;
+  z-index: 10;
+  min-width: 120px;
+  padding: 2px 4px;
+  border: var(--line) dashed var(--pig-pink-deep);
+  background: rgba(255, 255, 255, 0.9);
+  font-size: 20px;
+  line-height: 1.2;
+  resize: none;
+  outline: none;
+}
+.text-input.hidden {
+  display: none;
+}
+
+.loading-tip {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 38%;
+  text-align: center;
+  color: var(--ink-soft);
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0;
+}
+.loading-tip[data-icon]::before {
+  display: block;
+  width: 40px;
+  height: 40px;
+  margin: 0 auto 10px;
+  opacity: 0.5;
+}
+
+/* ---------- 右侧导出设置面板 ---------- */
+.settings-panel {
+  flex: 0 0 270px;
+  overflow-y: auto;
+  background: var(--card);
+  border-left: var(--line-thick) solid var(--ink);
+  padding: 14px 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.settings-panel h3 {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+}
+.panel-sub-heading {
+  margin-top: 6px !important;
+  padding-top: 11px;
+  border-top: var(--line) dashed var(--ink-faint);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+.field select,
+.field input[type="number"],
+.field input[type="text"] {
+  font-size: 12px;
+  font-weight: 400;
+  padding: 5px 7px;
+  border: var(--line) solid var(--ink);
+  border-radius: var(--radius);
+  color: var(--ink);
+  background: var(--card);
+  width: 100%;
+}
+.field select:focus,
+.field input:focus {
+  outline: none;
+  box-shadow: var(--shadow-sm);
+}
+
+.size-inputs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--ink-soft);
+}
+.size-inputs input[type="number"] {
+  flex: 1 1 0;
+  min-width: 0;
+  width: auto;
+}
+.size-inputs .inline-check {
+  margin-left: 4px;
+  white-space: nowrap;
+}
+
+.inline-check {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+.inline-check input {
+  margin: 0;
+  accent-color: var(--pig-pink-deep);
+}
+
+.output-info {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  background: var(--well);
+  border: var(--line) solid var(--ink);
+  padding: 8px;
+  overflow-wrap: anywhere;
+}
+
+.size-predict {
+  margin: 0;
+  padding: 7px 9px;
+  border: var(--line) solid var(--ink);
+  background: var(--pig-pink-tint);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.size-predict .predict-note {
+  display: block;
+  margin-top: 2px;
+  font-weight: 400;
+  font-size: 11px;
+  color: var(--ink-soft);
+}
+.size-predict.warn {
+  background: var(--stop-tint);
+  color: var(--stop-deep);
+  border-color: var(--stop);
+}
+
+.progress-track {
+  height: 8px;
+  border: var(--line) solid var(--ink);
+  background: var(--card);
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--pig-pink);
+  transition: width 0.1s linear;
+}
+
+.panel-status {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  overflow-wrap: anywhere;
+}
+.panel-status.error {
+  color: var(--stop-deep);
+  font-weight: 600;
+}
+.panel-status.ok {
+  color: var(--go-deep);
+  font-weight: 600;
+}
+
+.export-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+/* ---------- 底部时间轴 ---------- */
+.timeline {
+  flex: 0 0 auto;
+  background: var(--card);
+  border-top: var(--line-thick) solid var(--ink);
+  display: flex;
+  flex-direction: column;
+}
+
+.timeline-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 14px 0;
+}
+
+.mono {
+  font-size: 12px;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  font-family: var(--font-pixel), monospace;
+  white-space: nowrap;
+}
+
+.timeline-tip {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.frames-strip {
+  display: flex;
+  gap: 6px;
+  padding: 8px 14px 10px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  min-height: 92px;
+  align-items: flex-start;
+}
+
+.frame-item {
+  position: relative;
+  flex: 0 0 auto;
+  width: 96px;
+  padding: 0;
+  border: var(--line) solid var(--ink);
+  background: var(--well);
+  cursor: pointer;
+  overflow: hidden;
+  line-height: 0;
+}
+.frame-item img {
+  width: 100%;
+  height: auto;
+  display: block;
+  pointer-events: none;
+}
+.frame-item.selected {
+  border-color: var(--pig-pink-deep);
+  background: var(--pig-pink-light);
+  box-shadow: var(--shadow-sm);
+}
+.frame-item.current {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 2px var(--pig-pink);
+}
+.frame-item .frame-no,
+.frame-item .frame-dur {
+  position: absolute;
+  bottom: 2px;
+  font-size: 10px;
+  line-height: 1;
+  padding: 2px 4px;
+  color: #fff;
+  background: rgba(43, 33, 40, 0.75);
+  font-variant-numeric: tabular-nums;
+}
+.frame-item .frame-no {
+  left: 2px;
+}
+.frame-item .frame-dur {
+  right: 2px;
+}

@@ -1,0 +1,128 @@
+# GIF of Piggy 上架进度清单
+
+更新日期：2026-12-24 ｜ 当前版本：0.6.0 ｜ 产品名：**GIF of Piggy**（2026-12-24 由 GIF Hunter 更名，文件名前缀 `GIFOfPiggy`）
+
+---
+
+## 一、已经准备好的（可直接用）
+
+| 项目 | 位置 | 状态 |
+|---|---|---|
+| 隐私政策（文字源稿，中英双语） | `store/privacy-policy.md` | ✅ 已写好 |
+| 隐私政策（网页版，自包含无外部资源） | `store/privacy-site/index.html` | ✅ 已写好 |
+| 隐私政策在线地址（GitHub Pages） | https://monsterscoming.github.io/gif-of-piggy-privacy/ | ✅ **已上线，HTTP 200** |
+| 隐私政策仓库（同时可作问题反馈入口） | https://github.com/monsterscoming/gif-of-piggy-privacy | ✅ 已创建，公开仓库，Issues 可提 |
+| 商店文案：简短描述 / 详细描述（中英） | `store/store-listing.md` 第二、三节 | ✅ 已写好 |
+| 权限理由（7 项，中英双语） | `store/store-listing.md` 第五节 | ✅ 已写好 |
+| 单一用途声明 / 远程代码声明 | `store/store-listing.md` 第四节、第六节 | ✅ 已写好 |
+| 数据披露问卷答案（收集？出售？远程代码？） | `store/store-listing.md` 第六节 | ✅ 已写好 |
+| 打包脚本 | `store/pack.py` | ✅ 已写好并跑通 |
+| 待上传的 zip 包 | `dist/gif-of-piggy-v0.6.0.zip`（57 个文件，290.9 KB） | ✅ 已生成 |
+| 正式图标（像素风小猪，用户提供） | `icons/icon16…256.png`（11 档尺寸），256 源稿 `store/icon-256.png` | ✅ 已按最近邻由 256 源稿生成 16/20/24/28/32/40/48/64/96/128/256 共 11 档并在 manifest 登记（原占位图弃用） |
+| 图标全套源文件（SVG、暗色版、v2/v3 归档、生成脚本、spec） | https://github.com/monsterscoming/gif-of-piggy-icon | ✅ 已上传到 GitHub（公开仓库） |
+| 界面中英文切换（设置页 → 常规 → 界面语言） | `lib/i18n.js` + 各页面 `data-i18n` | ✅ 已实现并实测（中/英初始渲染 + 设置页切换实时生效） |
+| 设置页打赏入口（微信 / 支付宝收款码） | `settings/settings.html` + `assets/donate/` | ✅ 已实现；✅ 真实收款码已替换（由你的两张海报裁剪：wechat 507×507、alipay 713×713） |
+| 名称 / 商标检索（已完成，现名通过） | `store/name-check.md` | ✅ 现名 **GIF of Piggy**：两店无同名 + USPTO 无同名/近似商标；原名 GIF Hunter 因同名美国注册商标已弃用 |
+| 整体 UI 像素风改版（popup / 设置页 / 两个编辑器） | `lib/theme.css`、`assets/icons/*.svg`、`lib/fonts/Silkscreen-*.woff2` | ✅ 已完成：统一取色于正式图标（`#2b2128` `#ffc9d4` `#f28c93`）、2px 实线描边 + 硬投影像素风格、自绘 20 枚线性像素图标替换全部 emoji/纯文字按钮、品牌字样改用本地打包的 Silkscreen 像素字体（仅作用于拉丁字符，中文自动走原字体不受影响）、顺带修复设置页统计卡片"0 成功0 失败"缺分隔符的小 bug |
+
+### 名称检索结论（2026-12-24，完整报告见 `store/name-check.md`）
+
+- **现名 `GIF of Piggy`（已确定）**：Chrome Web Store 搜索 `gif of piggy` 返回 "No search results"；Edge Add-ons 13 条均为无关结果（Peppa Pig / Guinea Pig 壁纸、GIF Maker、GIF Blocker 等），无同名；USPTO 按 `gif of piggy`、`gifofpiggy`、`piggy`+`gif` 检索均为 0 条，未发现相同或近似商标；通用网页检索未发现同名软件。
+- **原名 `GIF Hunter`（已弃用）**：两店同样无同名扩展，但 USPTO 查出有效注册商标 **`GIFHUNTER`**（注册号 6906261，第 20 类家具/家纺，权利人深圳公司），与原名仅差一个空格，故决定改名；旧检索记录保留在 `store/name-check.md` 第二部分备查。
+- **命名约定**：扩展显示名 / 商店名 `GIF of Piggy`；默认文件名前缀 `GIFOfPiggy`（设置页可改）；本地目录名仍为 `gif-hunter/`（仅内部路径，不影响用户）。
+- **未完成项（低风险，可手工复核）**：中国商标网 https://sbj.cnipa.gov.cn/ 查 `GIF of Piggy`（重点第 9 / 42 类）；TMview / WIPO 因网络与人机验证未能自动查。
+
+### 隐私政策维护说明
+
+- 在线页面 = GitHub 仓库 `gif-of-piggy-privacy` 根目录的 `index.html`，改仓库里的文件即可，Pages 会自动重建（约 1 分钟）。
+- 联系入口目前用的是 **GitHub Issues**：https://github.com/monsterscoming/gif-of-piggy-privacy/issues （你的 GitHub 资料里没有公开邮箱，所以没有写邮箱）。
+- 如果以后想换成联系邮箱：同时改 `store/privacy-policy.md`、`store/privacy-site/index.html` 和 GitHub 仓库里的 `index.html` 三处。
+
+---
+
+## 二、还需要你补充的（按优先级）
+
+### 1. 正式图标与打赏收款码（已完成）
+
+- **正式图标（已完成）**：已用你提供的 `gif-of-piggy-256.png`（256×256 像素风小猪，16×16 像素格）生成 `icons/icon{16,20,24,28,32,40,48,64,96,128,256}.png` 共 11 档尺寸（全部最近邻、无插值色），并在 `manifest.json` 的 `icons` 与 `action.default_icon` 中全部登记——对应 100% / 125% / 150% / 175% / 200% 等屏幕缩放，浏览器可直接取到等大图标，不再缩放采样导致发糊。256 源稿留档在 `store/icon-256.png`。
+- **打赏收款码（已完成）**：已用你提供的两张收款海报裁剪出二维码本体，替换 `assets/donate/wechat.png`（507×507）与 `assets/donate/alipay.png`（713×713），只保留二维码与白边，不含海报文字与昵称。
+- 以后若换图标：用新 256 源稿按最近邻生成上述 11 档尺寸覆盖 `icons/`，再执行 `python store/pack.py` 重新打包即可。
+
+### 2. 准备商店截图（必须）
+
+至少 1 张，建议 4 张（Edge 与 Chrome 都能用，尺寸以提交页面当期提示为准，常用 1280×800 或 640×400）：
+
+| 序号 | 建议画面 | 展示要点 |
+|---|---|---|
+| 1 | 长截图编辑器：一张长网页 + 已画的箭头 / 马赛克 | 整页长图 + 标注能力 |
+| 2 | popup 面板：两个主按钮 + 档位下拉 + 快捷键小字 | 入口简单直接 |
+| 3 | GIF 编辑器：时间轴 + 选中已有标注（蓝色虚线框和手柄） | 可选中、移动、缩放、改属性的差异点 |
+| 4 | 设置页：默认档位 / 命名前缀 / 本地统计 | 本地可控、无云端 |
+
+- 必须用真实运行画面，不要合成或虚构功能。
+- Chrome 还要求/建议提供 440×280 的 promo 小图（可选）。
+- 放到 `store/screenshots/` 下方便后续管理（该目录会被 `pack.py` 自动排除，不会打进扩展包）。
+
+### 3. 注册开发者账号（必须）
+
+- **Edge 加载项商店（主目标）**：用微软账号登录 Microsoft Partner Center，按官网指引完成开发者注册，再进入「Edge 扩展」创建提交。注册费与认证要求以官网当期说明为准。
+- **Chrome 网上应用店（可选，想双平台再做）**：Google 开发者账号一次性 $5 注册费，入口 https://chrome.google.com/webstore/devconsole 。
+
+### 4. 提交审核（必须）
+
+Edge 提交流程：
+
+1. Partner Center → Edge 扩展 → 新建提交 → 上传 `dist/gif-of-piggy-v0.6.0.zip`。
+2. 商店列表信息（名称、简短描述、详细描述、分类、语言）按 `store/store-listing.md` 第一至三节粘贴。
+3. 截图用第 2 步准备的素材，图标用替换后的正式图标。
+4. 隐私政策链接填：`https://monsterscoming.github.io/gif-of-piggy-privacy/`
+5. 权限理由逐项粘贴 `store/store-listing.md` 第五节（7 个权限：`activeTab` `scripting` `tabCapture` `offscreen` `downloads` `storage` `clipboardWrite`）。
+6. 数据披露问卷按第六节：全部选「不收集 / 否」，远程代码选「否」。
+7. 单一用途说明粘贴第四节。
+8. 提交后等待审核（周期以商店反馈为准，通常几个工作日到两周）。被拒时按邮件指出的条款改文案或代码，不要重复提交同一份材料。
+
+Chrome 提交流程类似：Developer Dashboard → New item → 上传同一个 zip → 填 Store listing / Privacy practices / Distribution。
+
+### 5. 可选项
+
+- **manifest 描述语言**：当前 `manifest.json` 的 `description` 是中文，Edge 商店的简短描述会直接展示它。如果主要面向英文用户，可改成英文（记得同步 `store-listing.md` 并重新 `python store/pack.py`）。
+- **截图编辑器与 GIF 编辑器能力对齐**（非上架阻塞）：目前只有 GIF 编辑器支持「选中已有标注移动 / 缩放 / 改属性」，截图编辑器暂未覆盖；文案已在 `store-listing.md` 中避免夸大。
+
+---
+
+## 三、提审前 30 秒自检
+
+- [x] `icons/` 已是正式图标（像素风小猪：256 源稿 → 16/48/128 最近邻生成）
+- [x] `assets/donate/wechat.png` 与 `assets/donate/alipay.png` 已换成真实收款码（由提供海报裁剪）
+- [ ] 设置页切换到 English / 简体中文后，popup、设置页、两个编辑器文案都正确
+- [ ] 已运行 `python store/pack.py`，`dist/gif-of-piggy-v0.6.0.zip` 为最新
+- [ ] 在浏览器里打开 https://monsterscoming.github.io/gif-of-piggy-privacy/ ，中英文都能正常显示
+- [ ] 商店文案中没有「最」「第一」「唯一」等绝对化用语
+- [ ] 截图是真实运行画面
+- [ ] 提交页面的权限理由 7 项都填了
+- [ ] 数据披露全部为「不收集 / 否」
+
+---
+
+## 四、文件索引
+
+```
+gif-hunter/
+├── store/
+│   ├── CHECKLIST.md          # 本文件
+│   ├── privacy-policy.md     # 隐私政策文字源稿
+│   ├── privacy-site/
+│   │   └── index.html        # 隐私政策网页版（已同步到 GitHub）
+│   ├── store-listing.md      # 商店文案 / 权限理由 / 问卷答案
+│   ├── name-check.md         # 名称 / 商标检索报告（含结论与风险）
+│   ├── pack.py               # 打包脚本
+│   └── icon-256.png          # 图标 256×256 源稿（正式图标）
+├── lib/
+│   ├── theme.css             # 四页面共用的像素风设计令牌（色板/描边/阴影/图标映射）
+│   └── fonts/                # 本地打包的 Silkscreen 像素字体（woff2 + OFL 许可证文本）
+├── assets/
+│   ├── icons/                # 自绘像素风线性图标（20 枚 SVG，CSS mask 方式引用）
+│   └── donate/                # 打赏收款码（wechat.png / alipay.png）
+└── dist/
+    └── gif-of-piggy-v0.6.0.zip # 商店上传包（由 pack.py 生成）
+```

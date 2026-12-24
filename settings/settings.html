@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title data-i18n="settings.title">GIF of Piggy 设置</title>
+    <link rel="stylesheet" href="../lib/theme.css" />
+    <link rel="stylesheet" href="settings.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="head">
+        <div class="head-brand">
+          <img src="../icons/icon48.png" alt="" class="brand-logo" />
+          <div>
+            <h1 class="px-brand" data-i18n="settings.title">GIF of Piggy 设置</h1>
+            <p class="sub" data-i18n="settings.sub">只保存在本机，不上传</p>
+          </div>
+        </div>
+        <span id="saveState" class="save-state"></span>
+      </header>
+
+      <section class="card">
+        <h2 class="px-bullet" data-i18n="settings.general">常规</h2>
+        <div class="row">
+          <label for="languageSelect" data-i18n="settings.language">界面语言</label>
+          <select id="languageSelect">
+            <option value="auto" data-i18n="settings.langAuto">跟随浏览器</option>
+            <option value="zh">简体中文</option>
+            <option value="en">English</option>
+          </select>
+          <span class="hint" data-i18n="settings.langHint">切换后立即生效</span>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="px-bullet" data-i18n="settings.recording">录制</h2>
+        <div class="row">
+          <label for="defaultPreset" data-i18n="settings.defaultPreset">默认档位</label>
+          <select id="defaultPreset">
+            <option value="small" data-i18n="preset.small">小体积 720/8fps</option>
+            <option value="standard" data-i18n="preset.standard">标准 1280/10fps</option>
+            <option value="high" data-i18n="preset.high">高质量 原尺寸/15fps</option>
+            <option value="custom" id="defaultPresetCustom" data-i18n="preset.custom">自定义</option>
+          </select>
+          <span class="hint" data-i18n="settings.defaultPresetHint">popup 选择与快捷键录制都沿用</span>
+        </div>
+        <div class="row">
+          <label for="customLongEdge" data-i18n="settings.customLongEdge">自定义长边</label>
+          <span class="inline"><input id="customLongEdge" type="number" min="0" max="4096" step="1" /> px</span>
+          <span class="hint" data-i18n="settings.customLongEdgeHint">最长边上限，0 = 原始尺寸</span>
+        </div>
+        <div class="row">
+          <label for="customFps" data-i18n="settings.customFps">自定义帧率</label>
+          <span class="inline"><input id="customFps" type="number" min="2" max="30" step="1" /> fps</span>
+          <span class="hint" data-i18n="settings.customFpsHint">2–30</span>
+        </div>
+        <div class="row">
+          <label for="customColors" data-i18n="settings.customColors">自定义颜色数</label>
+          <select id="customColors">
+            <option value="64" data-i18n="colors.64">64 色</option>
+            <option value="128" data-i18n="colors.128">128 色</option>
+            <option value="256" data-i18n="colors.256">256 色</option>
+          </select>
+          <span class="hint" data-i18n="settings.customColorsHint">选「自定义」档位时生效</span>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="px-bullet" data-i18n="settings.naming">命名与体积</h2>
+        <div class="row">
+          <label for="namePrefix" data-i18n="settings.namePrefix">文件名前缀</label>
+          <input id="namePrefix" type="text" maxlength="30" spellcheck="false" />
+          <span class="hint" data-i18n="settings.namePrefixHint">如 GIFOfPiggy_录制_标题_时间.gif</span>
+        </div>
+        <div class="row">
+          <label for="sizeWarnMB" data-i18n="settings.sizeWarn">体积预警</label>
+          <span class="inline"><input id="sizeWarnMB" type="number" min="1" max="100" step="1" /> MB</span>
+          <span class="hint" data-i18n="settings.sizeWarnHint">GIF 编辑器预计超过该值时标红提醒</span>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="px-bullet" data-i18n="settings.shortcuts">快捷键</h2>
+        <div class="row">
+          <label data-i18n="settings.shortcutScreenshot">长截图</label>
+          <span id="kbdScreenshot" class="kbd">—</span>
+        </div>
+        <div class="row">
+          <label data-i18n="settings.shortcutRecord">录制开始 / 停止</label>
+          <span id="kbdRecord" class="kbd">—</span>
+        </div>
+        <div class="row-actions">
+          <button id="openShortcutsBtn" class="btn" data-i18n="settings.openShortcuts">打开快捷键设置页</button>
+          <span id="shortcutStatus" class="hint"></span>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="px-bullet" data-i18n="settings.stats">本地统计</h2>
+        <div class="stats" id="statsGrid"></div>
+        <div class="row-actions">
+          <button id="clearStatsBtn" class="btn" data-i18n="settings.clearStats">清空统计</button>
+          <span id="statsStatus" class="hint"></span>
+        </div>
+      </section>
+
+      <section class="card donate-card" id="donateCard">
+        <h2 data-icon="heart" data-i18n="settings.donate">打赏作者</h2>
+        <p class="donate-desc" data-i18n="settings.donateDesc">本扩展完全免费，没有任何付费功能。如果觉得有用，欢迎随缘打赏。</p>
+        <div class="donate-codes" id="donateCodes">
+          <figure class="donate-item">
+            <img id="donateWechat" src="../assets/donate/wechat.png" alt="微信收款码" data-i18n-alt="settings.donateWechatAlt" />
+            <figcaption data-i18n="settings.donateWechat">微信</figcaption>
+          </figure>
+          <figure class="donate-item">
+            <img id="donateAlipay" src="../assets/donate/alipay.png" alt="支付宝收款码" data-i18n-alt="settings.donateAlipayAlt" />
+            <figcaption data-i18n="settings.donateAlipay">支付宝</figcaption>
+          </figure>
+        </div>
+        <p class="hint" data-i18n="settings.donateNote">打赏完全自愿，不影响任何功能。</p>
+      </section>
+    </div>
+
+    <script type="module" src="settings.js"></script>
+  </body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>GIF of Piggy</title>
+    <link rel="stylesheet" href="../lib/theme.css" />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="header">
+      <span class="brand-mark">
+        <img src="../icons/icon32.png" alt="" class="brand-logo" />
+        <span class="title px-brand">GIF of Piggy</span>
+      </span>
+      <button id="settingsBtn" class="icon-btn icon-only" data-icon="gear" title="设置" data-i18n-title="popup.settings"></button>
+    </header>
+
+    <main id="idleView" class="view">
+      <p id="unsupportedTip" class="tip hidden" data-i18n="popup.unsupported">当前页面不可用（浏览器内置页等）</p>
+
+      <button id="screenshotBtn" class="primary-btn">
+        <span class="btn-main" data-icon="doc"><span data-i18n="popup.longScreenshot">长截图</span></span>
+        <span id="kbdScreenshot" class="kbd"></span>
+      </button>
+      <button id="recordBtn" class="primary-btn">
+        <span class="btn-main" data-icon="record"><span data-i18n="popup.recordGif">录制 GIF</span></span>
+        <span id="kbdRecord" class="kbd"></span>
+      </button>
+
+      <div class="advanced">
+        <label for="presetSelect" data-i18n="popup.preset">档位</label>
+        <select id="presetSelect">
+          <option value="small" data-i18n="preset.small">小体积 720/8fps</option>
+          <option value="standard" selected data-i18n="preset.standard">标准 1280/10fps</option>
+          <option value="high" data-i18n="preset.high">高质量 原尺寸/15fps</option>
+          <option value="custom" id="customPresetOption" data-i18n="preset.custom">自定义</option>
+        </select>
+      </div>
+
+      <p id="statusMsg" class="status-msg"></p>
+    </main>
+
+    <main id="recordingView" class="view hidden">
+      <div class="recording-indicator">
+        <span class="dot"></span>
+        <span data-i18n="popup.recording">录制中</span>
+        <span id="recordTimer">00:00 / 00:30</span>
+      </div>
+      <p id="recordFrameInfo" class="tip" data-i18n="popup.recordTip">停止后进入编辑 · 最长 30 秒</p>
+      <div class="actions">
+        <button id="stopBtn" class="primary-btn danger" data-icon="stop" data-i18n="popup.stopAndEdit">停止并编辑</button>
+      </div>
+    </main>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

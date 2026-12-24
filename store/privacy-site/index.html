@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GIF of Piggy 隐私政策 / Privacy Policy</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --fg: #1f2328;
+    --muted: #59636e;
+    --line: #d1d9e0;
+    --accent: #0969da;
+    --code-bg: #f6f8fa;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0d1117;
+      --fg: #e6edf3;
+      --muted: #9198a1;
+      --line: #30363d;
+      --accent: #4493f8;
+      --code-bg: #161b22;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font: 16px/1.7 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  main { max-width: 820px; margin: 0 auto; padding: 48px 24px 72px; }
+  h1 { font-size: 28px; line-height: 1.3; margin: 0 0 8px; }
+  h2 { font-size: 20px; margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+  h3 { font-size: 17px; margin: 28px 0 8px; }
+  p { margin: 10px 0; }
+  .meta { color: var(--muted); font-size: 14px; margin-bottom: 24px; }
+  .lang-nav { font-size: 14px; margin: 0 0 32px; }
+  .lang-nav a { color: var(--accent); text-decoration: none; margin-right: 16px; }
+  .lang-nav a:hover { text-decoration: underline; }
+  a { color: var(--accent); word-break: break-all; }
+  table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 15px; }
+  th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: var(--code-bg); font-weight: 600; }
+  code { background: var(--code-bg); padding: 1px 5px; border-radius: 4px; font-size: 0.9em; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+  .callout {
+    border-left: 4px solid var(--accent);
+    background: var(--code-bg);
+    padding: 12px 16px;
+    margin: 16px 0;
+    border-radius: 0 6px 6px 0;
+  }
+  .callout strong { font-weight: 600; }
+  hr { border: 0; border-top: 1px solid var(--line); margin: 48px 0; }
+  footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+  .wrap { overflow-x: auto; }
+  @media (max-width: 600px) {
+    main { padding: 32px 16px 56px; }
+    h1 { font-size: 24px; }
+    th, td { padding: 6px 8px; font-size: 14px; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+<h1>GIF of Piggy 隐私政策</h1>
+<p class="meta">生效日期：2026-12-24</p>
+<p class="lang-nav"><a href="#zh">中文版</a><a href="#en">English Version</a></p>
+
+<section id="zh">
+<p>GIF of Piggy（以下简称“本扩展”）是一款在 Microsoft Edge / Google Chrome 中运行的浏览器扩展，用于对当前网页做整页长截图，以及把当前标签页的操作录制为 GIF / WebM 动图。</p>
+<div class="callout"><strong>本扩展完全在本机运行：代码中不包含任何网络请求，不把任何数据发送给本扩展开发者或任何第三方。</strong></div>
+
+<h2>一、我们收集哪些信息</h2>
+<p><strong>本扩展不收集、不传输、不出售任何个人信息。</strong></p>
+<p>本扩展没有账号体系，没有服务器，不包含统计、埋点或广告组件，也不会读取你的浏览历史、Cookie、账号密码、表单内容、键盘输入或页面文本。</p>
+
+<h2>二、在本机处理与保存的数据</h2>
+<p>为了完成截图 / 录制功能，本扩展会在你的浏览器本地处理以下数据，但<strong>全部只停留在你的设备上</strong>：</p>
+<div class="wrap">
+<table>
+  <thead>
+    <tr><th>数据</th><th>用途</th><th>存储位置</th><th>保留时间</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>你主动截图或录制的页面画面</td>
+      <td>拼接长截图、编码 GIF/WebM、在编辑器中标注与裁剪</td>
+      <td>仅在扩展页面 / 内存中临时处理</td>
+      <td>关闭编辑器标签页后即释放；导出的文件只写入你的「下载」目录，由你自行管理</td>
+    </tr>
+    <tr>
+      <td>当前标签页标题</td>
+      <td>生成默认文件名（<code>前缀_类型_页面标题_时间戳</code>）</td>
+      <td>仅录制会话期间的临时内存会话存储</td>
+      <td>关闭浏览器后自动清除</td>
+    </tr>
+    <tr>
+      <td>设置项（界面语言、默认录制档位、自定义档位参数、文件名前缀、体积预警阈值）</td>
+      <td>记住你的使用偏好</td>
+      <td><code>chrome.storage.local</code>（本机，不参与浏览器账号同步）</td>
+      <td>直到你修改设置或卸载本扩展</td>
+    </tr>
+    <tr>
+      <td>本地统计（长截图 / 录制的成功失败次数、平均文件体积）</td>
+      <td>在设置页只读展示</td>
+      <td><code>chrome.storage.local</code>（本机）</td>
+      <td>可在设置页一键清空，卸载本扩展时一并删除</td>
+    </tr>
+    <tr>
+      <td>截图编辑器的「复制」操作</td>
+      <td>仅在你点击「复制」按钮时，把当前截图以 PNG 图片写入系统剪贴板</td>
+      <td>系统剪贴板</td>
+      <td>由操作系统与你自己管理；本扩展不会读取剪贴板内容</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<h2>三、数据共享与第三方</h2>
+<ul>
+  <li>本扩展<strong>不会</strong>向开发者、广告商、数据经纪商或任何第三方出售、出租、共享、转让任何数据。</li>
+  <li>本扩展不加载任何远程代码或远程资源。GIF 编码库 <code>gifenc</code>（MIT 协议）已随扩展本地打包。</li>
+  <li>设置页的打赏入口只展示随扩展本地打包的静态收款码图片；本扩展不参与任何支付处理，不读取、不存储、不传输任何支付信息。打赏完全自愿。</li>
+  <li>本隐私政策页面托管在 GitHub Pages 上；你访问该页面时，GitHub 可能按其自身隐私政策记录常规访问日志（如 IP 地址）。这是托管平台的行为，与本扩展自身无关。</li>
+</ul>
+
+<h2>四、权限用途说明</h2>
+<div class="wrap">
+<table>
+  <thead>
+    <tr><th>权限</th><th>用途</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>activeTab</code></td><td>仅在你点击扩展按钮或使用快捷键时，临时访问当前标签页</td></tr>
+    <tr><td><code>scripting</code></td><td>向当前标签页注入本地打包的采集函数，用于滚动并逐屏截图</td></tr>
+    <tr><td><code>tabCapture</code></td><td>仅在你点击「录制」后，捕获当前标签页的画面用于录制</td></tr>
+    <tr><td><code>offscreen</code></td><td>使用隐藏的离屏页面完成截图拼接、GIF 编码与视频录制</td></tr>
+    <tr><td><code>downloads</code></td><td>把生成的截图 / GIF / WebM 文件保存到你的下载目录</td></tr>
+    <tr><td><code>storage</code></td><td>在本机保存你的设置与本地统计</td></tr>
+    <tr><td><code>clipboardWrite</code></td><td>仅在你点击「复制」时，把截图写入剪贴板</td></tr>
+  </tbody>
+</table>
+</div>
+<p>本扩展不申请 <code>debugger</code> 权限，不申请任何网站的全部主机权限（无 <code>&lt;all_urls&gt;</code>）。</p>
+
+<h2>五、政策更新</h2>
+<p>如果本扩展的数据处理方式发生变化，我们会在本页面更新政策并修改生效日期。</p>
+
+<h2>六、联系方式</h2>
+<p>如对本隐私政策有疑问，请通过 GitHub 提交 Issue：<a href="https://github.com/monsterscoming/gif-of-piggy-privacy/issues" target="_blank" rel="noopener">github.com/monsterscoming/gif-of-piggy-privacy/issues</a></p>
+</section>
+
+<hr>
+
+<section id="en" lang="en">
+<h1>GIF of Piggy Privacy Policy</h1>
+<p class="meta">Effective date: December 24, 2026</p>
+
+<p>GIF of Piggy (“the Extension”) is a browser extension for Microsoft Edge and Google Chrome that captures full-page scrolling screenshots of the current web page and records activity in the current tab as GIF or WebM animations.</p>
+<div class="callout"><strong>The Extension runs entirely on your device: its code contains no network requests and sends no data to the developer or to any third party.</strong></div>
+
+<h2>1. Information We Collect</h2>
+<p><strong>The Extension does not collect, transmit, or sell any personal information.</strong></p>
+<p>It has no accounts and no servers, and it contains no analytics, telemetry, or advertising components. It does not read your browsing history, cookies, passwords, form data, page text, or keystrokes.</p>
+
+<h2>2. Data Processed and Stored Locally</h2>
+<p>To provide screenshots and recording, the Extension processes the following data on your device only:</p>
+<div class="wrap">
+<table>
+  <thead>
+    <tr><th>Data</th><th>Purpose</th><th>Where it is stored</th><th>Retention</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Page content you explicitly capture or record</td>
+      <td>Stitching long screenshots, encoding GIF/WebM, annotating and trimming in the editor</td>
+      <td>Temporary processing in extension pages / memory only</td>
+      <td>Released when the editor tab is closed; exported files are written only to your Downloads folder and are managed by you</td>
+    </tr>
+    <tr>
+      <td>Current tab title</td>
+      <td>Generating the default file name</td>
+      <td>In-memory session storage during a recording session only</td>
+      <td>Cleared when the browser is closed</td>
+    </tr>
+    <tr>
+      <td>Settings (interface language, default recording preset, custom preset parameters, file name prefix, size warning threshold)</td>
+      <td>Remembering your preferences</td>
+      <td><code>chrome.storage.local</code> (local device; not synced to your browser account)</td>
+      <td>Until you change them or uninstall the Extension</td>
+    </tr>
+    <tr>
+      <td>Local counters (screenshot/recording success and failure counts, average file size)</td>
+      <td>Read-only display on the settings page</td>
+      <td><code>chrome.storage.local</code> (local device)</td>
+      <td>Can be cleared on the settings page; removed when the Extension is uninstalled</td>
+    </tr>
+    <tr>
+      <td>The “Copy” action in the screenshot editor</td>
+      <td>Writes the current screenshot to the system clipboard as a PNG image only when you click “Copy”</td>
+      <td>System clipboard</td>
+      <td>Managed by the operating system and by you; the Extension never reads the clipboard</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<h2>3. Sharing and Third Parties</h2>
+<ul>
+  <li>The Extension does <strong>not</strong> sell, rent, share, or transfer any data to the developer, advertisers, data brokers, or any third party.</li>
+  <li>The Extension loads no remote code or remote resources. The GIF encoding library <code>gifenc</code> (MIT license) is bundled locally with the Extension.</li>
+  <li>The tip section on the settings page only displays static payment QR code images bundled with the Extension. The Extension does not process payments and does not read, store, or transmit any payment information. Tipping is entirely voluntary.</li>
+  <li>This policy page is hosted on GitHub Pages. When you visit it, GitHub may keep standard access logs (such as IP addresses) under its own privacy policy. That is the hosting platform’s behavior and is unrelated to the Extension itself.</li>
+</ul>
+
+<h2>4. Permissions</h2>
+<div class="wrap">
+<table>
+  <thead>
+    <tr><th>Permission</th><th>Why it is needed</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>activeTab</code></td><td>Grants temporary access to the current tab only when you click the extension button or use its keyboard shortcut</td></tr>
+    <tr><td><code>scripting</code></td><td>Injects the locally bundled capture function into the current tab to scroll and capture the page screen by screen</td></tr>
+    <tr><td><code>tabCapture</code></td><td>Captures the current tab’s video stream only after you click “Record”</td></tr>
+    <tr><td><code>offscreen</code></td><td>Uses a hidden offscreen document to stitch screenshots, encode GIF frames, and record video</td></tr>
+    <tr><td><code>downloads</code></td><td>Saves the generated screenshot, GIF, or WebM file to your Downloads folder</td></tr>
+    <tr><td><code>storage</code></td><td>Saves your settings and local counters on your device</td></tr>
+    <tr><td><code>clipboardWrite</code></td><td>Writes the screenshot to the clipboard only when you click “Copy”</td></tr>
+  </tbody>
+</table>
+</div>
+<p>The Extension does not request the <code>debugger</code> permission and does not request host access to all websites (no <code>&lt;all_urls&gt;</code>).</p>
+
+<h2>5. Changes to This Policy</h2>
+<p>If the Extension’s data practices change, we will update this page and its effective date.</p>
+
+<h2>6. Contact</h2>
+<p>If you have questions about this Privacy Policy, please open an issue on GitHub: <a href="https://github.com/monsterscoming/gif-of-piggy-privacy/issues" target="_blank" rel="noopener">github.com/monsterscoming/gif-of-piggy-privacy/issues</a></p>
+</section>
+
+<footer>GIF of Piggy · 本页面不加载任何外部资源 / This page loads no external resources.</footer>
+</main>
+</body>
+</html>

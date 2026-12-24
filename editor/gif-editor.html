@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title data-i18n="gifEditor.pageTitle">GIF of Piggy · GIF 编辑器</title>
+    <link rel="stylesheet" href="../lib/theme.css" />
+    <link rel="stylesheet" href="gif-editor.css" />
+  </head>
+  <body>
+    <header class="toolbar">
+      <div class="brand">
+        <img src="../icons/icon24.png" alt="" class="brand-logo" />
+        <span class="px-brand" data-i18n="gifEditor.brand">GIF 编辑器</span>
+      </div>
+
+      <div class="tool-group" role="group" aria-label="标注工具" data-i18n-aria-label="gifEditor.toolsAria">
+        <button class="tool-btn active" data-tool="none" data-icon="pointer" title="选择：点击已有标注可选中，拖动移动，拖角点/端点缩放，Delete 删除" data-i18n-title="tool.selectTitle" data-i18n="tool.select">选择</button>
+        <button class="tool-btn" data-tool="pen" data-icon="pen" title="画笔" data-i18n-title="tool.penTitle" data-i18n="tool.pen">画笔</button>
+        <button class="tool-btn" data-tool="rect" data-icon="rect" title="矩形框" data-i18n-title="tool.rectTitle" data-i18n="tool.rect">矩形</button>
+        <button class="tool-btn" data-tool="arrow" data-icon="arrow" title="箭头" data-i18n-title="tool.arrowTitle" data-i18n="tool.arrow">箭头</button>
+        <button class="tool-btn" data-tool="text" data-icon="text" title="文字：点击画布输入，Enter 确认" data-i18n-title="tool.textTitle" data-i18n="tool.text">文字</button>
+        <button class="tool-btn" data-tool="mosaic" data-icon="mosaic" title="马赛克：拖拽选区遮挡敏感信息" data-i18n-title="tool.mosaicTitle" data-i18n="tool.mosaic">马赛克</button>
+      </div>
+
+      <span class="divider"></span>
+
+      <div class="tool-group">
+        <label class="color-label" title="颜色" data-i18n-title="editor.colorTitle">
+          <span data-i18n="editor.color">颜色</span>
+          <input type="color" id="colorPicker" value="#ef4444" />
+        </label>
+        <label class="width-label" title="线宽" data-i18n-title="editor.widthTitle">
+          <span data-i18n="editor.width">线宽</span>
+          <input type="range" id="widthSlider" min="1" max="16" value="4" />
+          <span id="widthValue">4</span>
+        </label>
+        <label class="scope-label" title="勾选：标注作用于全部帧；不勾选：只作用于当前帧" data-i18n-title="gifEditor.scopeTitle">
+          <input type="checkbox" id="applyAllFrames" checked />
+          <span data-i18n="gifEditor.allFrames">全部帧</span>
+        </label>
+      </div>
+
+      <span class="divider"></span>
+
+      <div class="tool-group">
+        <button id="undoBtn" class="icon-btn icon-only" data-icon="undo" title="撤销标注 (Ctrl+Z)" data-i18n-title="gifEditor.undoTitle" aria-label="撤销" data-i18n-aria-label="editor.undo" disabled></button>
+        <button id="redoBtn" class="icon-btn icon-only" data-icon="redo" title="重做标注 (Ctrl+Y)" data-i18n-title="gifEditor.redoTitle" aria-label="重做" data-i18n-aria-label="editor.redo" disabled></button>
+        <button id="clearOpsBtn" class="icon-btn icon-only danger" data-icon="trash" title="清空全部标注" data-i18n-title="gifEditor.clearTitle" aria-label="清空" data-i18n-aria-label="editor.clear"></button>
+      </div>
+
+      <span class="divider"></span>
+
+      <div class="tool-group" role="group" aria-label="预览缩放" data-i18n-aria-label="gifEditor.zoomAria">
+        <button id="zoomOutBtn" class="icon-btn" title="缩小预览 (Ctrl+滚轮 / Ctrl+-)" data-i18n-title="gifEditor.zoomOutTitle">−</button>
+        <span id="zoomLabel" class="zoom-label" title="预览缩放比例（只缩放预览画面）" data-i18n-title="gifEditor.zoomLabelTitle">100%</span>
+        <button id="zoomInBtn" class="icon-btn" title="放大预览 (Ctrl+滚轮 / Ctrl+=)" data-i18n-title="gifEditor.zoomInTitle">＋</button>
+        <button id="zoomFitBtn" class="icon-btn" title="整帧放进预览区" data-i18n-title="gifEditor.zoomFitTitle" data-i18n="editor.zoomFit">适应</button>
+        <button id="zoomActualBtn" class="icon-btn" title="原始像素 1:1" data-i18n-title="gifEditor.zoomActualTitle">1:1</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="preview-area" id="previewArea">
+        <div class="preview-sizer" id="previewSizer">
+          <div class="preview-wrap" id="previewWrap">
+            <canvas id="previewCanvas"></canvas>
+            <canvas id="overlayCanvas"></canvas>
+            <textarea id="textInput" class="text-input hidden" rows="1"></textarea>
+          </div>
+        </div>
+        <p id="loadingTip" class="loading-tip" data-icon="doc" data-i18n="gifEditor.loading">解析 GIF…</p>
+      </section>
+
+      <aside class="settings-panel">
+        <h3 class="px-bullet" data-i18n="gifEditor.qualityHeading">画质设置</h3>
+
+        <div class="field">
+          <label for="formatSelect" data-i18n="gifEditor.format">格式</label>
+          <select id="formatSelect">
+            <option value="gif">GIF</option>
+            <option value="webm">WebM</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="sizePreset" data-i18n="gifEditor.sizePreset">尺寸挡位</label>
+          <select id="sizePreset">
+            <option value="original" selected data-i18n="gifEditor.sizeOriginal">原始尺寸</option>
+            <option value="pct75">75%</option>
+            <option value="pct50">50%</option>
+            <option value="pct25">25%</option>
+            <option value="w1280" data-i18n="gifEditor.sizeW1280">宽 1280</option>
+            <option value="w960" data-i18n="gifEditor.sizeW960">宽 960</option>
+            <option value="w720" data-i18n="gifEditor.sizeW720">宽 720</option>
+            <option value="w480" data-i18n="gifEditor.sizeW480">宽 480</option>
+            <option value="custom" data-i18n="preset.custom">自定义</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <div class="size-inputs">
+            <input type="number" id="widthInput" min="8" max="4096" step="1" title="宽度（像素）" data-i18n-title="gifEditor.widthTitle" />
+            <span>×</span>
+            <input type="number" id="heightInput" min="8" max="4096" step="1" title="高度（像素）" data-i18n-title="gifEditor.heightTitle" />
+            <span>px</span>
+            <label class="inline-check" title="锁定宽高比" data-i18n-title="gifEditor.lockAspectTitle"><input type="checkbox" id="lockAspect" checked /> <span data-i18n="gifEditor.lock">锁定</span></label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="fpsSelect" data-i18n="gifEditor.fps">帧率</label>
+          <select id="fpsSelect">
+            <option value="0" data-i18n="gifEditor.fpsKeep">保持原帧</option>
+            <option value="5">5 fps</option>
+            <option value="8">8 fps</option>
+            <option value="10" selected>10 fps</option>
+            <option value="12">12 fps</option>
+            <option value="15">15 fps</option>
+            <option value="20">20 fps</option>
+          </select>
+        </div>
+
+        <div class="field" id="colorsField">
+          <label for="colorSelect" data-i18n="gifEditor.colors">颜色数</label>
+          <select id="colorSelect">
+            <option value="64" data-i18n="colors.64">64 色</option>
+            <option value="128" selected data-i18n="colors.128">128 色</option>
+            <option value="256" data-i18n="colors.256">256 色</option>
+          </select>
+        </div>
+
+        <div class="field" id="loopField">
+          <label for="loopSelect" data-i18n="gifEditor.loop">循环</label>
+          <select id="loopSelect">
+            <option value="0" data-i18n="gifEditor.loopForever">无限循环</option>
+            <option value="-1" data-i18n="gifEditor.loopOnce">播放一次</option>
+          </select>
+        </div>
+
+        <h3 class="px-bullet panel-sub-heading" data-i18n="gifEditor.outputHeading">输出设置</h3>
+
+        <div class="field">
+          <label for="fileNameInput" data-i18n="gifEditor.fileName">文件名</label>
+          <input id="fileNameInput" type="text" spellcheck="false" placeholder="不含扩展名" data-i18n-placeholder="gifEditor.fileNamePlaceholder" />
+        </div>
+
+        <div class="output-info" id="outputInfo">—</div>
+
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        <p id="sizePredict" class="size-predict" data-i18n="gifEditor.predictIdle">预计大小：—</p>
+        <p id="panelStatus" class="panel-status" data-i18n="gifEditor.idleHint">剪帧 / 标注 / 改尺寸后导出</p>
+
+        <div class="export-actions">
+          <button id="exportBtn" class="primary-btn" data-icon="download" title="按当前设置导出" data-i18n-title="gifEditor.exportBtnTitle" data-i18n="gifEditor.exportBtn">导出</button>
+          <button id="exportFrameBtn" class="icon-btn" data-icon="download" title="把当前帧（含标注）另存为 PNG" data-i18n-title="gifEditor.exportFrameTitle" data-i18n="gifEditor.exportFrame">保存当前帧</button>
+          <button id="rawWebmBtn" class="icon-btn" data-icon="download" title="直接下载 MediaRecorder 录制的原始 WebM，不重新编码" data-i18n-title="gifEditor.rawWebmTitle" data-i18n="gifEditor.rawWebm">下载原始 WebM</button>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="timeline">
+      <div class="timeline-bar">
+        <button id="playBtn" class="icon-btn" data-icon="play" title="按帧时长循环预览" data-i18n-title="gifEditor.playTitle" data-i18n="gifEditor.play">播放</button>
+        <span id="timeLabel" class="mono">0.00s / 0.00s</span>
+        <span id="frameLabel" class="mono" data-i18n="gifEditor.frameZero">帧 0/0</span>
+        <span class="divider"></span>
+        <button id="deleteFramesBtn" class="icon-btn" data-icon="trash" title="删除选中的帧（Delete）" data-i18n-title="gifEditor.deleteFramesTitle" data-i18n="gifEditor.deleteFrames">删除选中</button>
+        <button id="trimFramesBtn" class="icon-btn" data-icon="crop" title="只保留选中的帧" data-i18n-title="gifEditor.trimFramesTitle" data-i18n="gifEditor.trimFrames">仅留选中</button>
+        <button id="resetFramesBtn" class="icon-btn" data-icon="restore" title="恢复原始全部帧（标注保留）" data-i18n-title="gifEditor.resetFramesTitle" data-i18n="gifEditor.resetFrames">恢复全部</button>
+        <span class="timeline-tip" data-i18n="gifEditor.timelineTip">点击选中 · Shift 连选 · Ctrl 多选</span>
+      </div>
+      <div class="frames-strip" id="framesStrip"></div>
+    </footer>
+
+    <script type="module" src="gif-editor.js"></script>
+  </body>
+</html>

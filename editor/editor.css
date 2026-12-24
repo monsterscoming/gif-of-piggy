@@ -1,0 +1,271 @@
+/* 令牌 / 字体 / 图标来自 ../lib/theme.css，此处只写 editor 页专属布局与皮肤 */
+
+html, body {
+  height: 100%;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden; /* 页面本体不滚动：工具栏/状态栏固定，只有画布区域内部滚动 */
+}
+
+.toolbar {
+  flex: 0 0 auto;
+  position: relative;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  padding: 10px 14px;
+  background: var(--card);
+  border-bottom: var(--line-thick) solid var(--ink);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.brand-logo {
+  width: 20px;
+  height: 20px;
+  image-rendering: pixelated;
+  display: block;
+}
+
+.divider {
+  width: 2px;
+  align-self: stretch;
+  background: var(--ink-faint);
+  margin: 2px 0;
+}
+
+.tool-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.tool-group.spacer {
+  margin-left: auto;
+}
+
+.tool-btn,
+.icon-btn {
+  border: var(--line) solid var(--ink);
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
+}
+.tool-btn:hover,
+.icon-btn:hover {
+  background: var(--pig-pink-tint);
+}
+.tool-btn:active,
+.icon-btn:active {
+  box-shadow: none;
+  transform: translate(2px, 2px);
+}
+.tool-btn.active {
+  background: var(--pig-pink);
+  color: var(--ink);
+  border-color: var(--ink);
+  box-shadow: none;
+  transform: translate(2px, 2px);
+}
+.icon-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+.icon-btn.icon-only {
+  padding: 7px;
+  line-height: 0;
+}
+.icon-btn.icon-only::before {
+  margin-right: 0;
+}
+.icon-btn.danger {
+  color: var(--stop-deep);
+  border-color: var(--stop);
+}
+.icon-btn.danger:hover {
+  background: var(--stop-tint);
+}
+
+.primary-btn {
+  border: var(--line-thick) solid var(--ink);
+  background: var(--go);
+  color: var(--ink);
+  border-radius: var(--radius);
+  padding: 7px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: var(--shadow-md);
+}
+.primary-btn:hover {
+  background: var(--go-deep);
+  color: #fff;
+}
+.primary-btn:active {
+  box-shadow: none;
+  transform: translate(3px, 3px);
+}
+
+.color-label,
+.width-label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+.color-label input[type="color"] {
+  width: 26px;
+  height: 22px;
+  border: var(--line) solid var(--ink);
+  padding: 0;
+  background: none;
+  cursor: pointer;
+}
+.width-label input[type="range"] {
+  width: 70px;
+  accent-color: var(--pig-pink-deep);
+}
+
+.zoom-label {
+  min-width: 44px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  font-family: var(--font-pixel), monospace;
+  user-select: none;
+}
+
+/* 下载文件名输入（不含扩展名，扩展名固定显示在右侧） */
+.filename-wrap {
+  display: inline-flex;
+  align-items: center;
+  border: var(--line) solid var(--ink);
+  background: var(--card);
+  overflow: hidden;
+}
+.filename-wrap:focus-within {
+  box-shadow: var(--shadow-sm);
+}
+.filename-input {
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 12px;
+  color: var(--ink);
+  padding: 6px 4px 6px 8px;
+  width: 200px;
+}
+.filename-ext {
+  font-size: 12px;
+  color: var(--ink-soft);
+  padding-right: 8px;
+  user-select: none;
+  white-space: nowrap;
+}
+
+/* 画布区域：自身内部滚动，工具栏和状态栏不参与滚动、不参与缩放 */
+.canvas-area {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  position: relative;
+  display: flex;
+  padding: 24px;
+  background: var(--paper);
+}
+
+/* 缩放占位层：尺寸 = 原图 × zoom，只用来撑开滚动范围与居中 */
+.canvas-sizer {
+  position: relative;
+  flex: 0 0 auto;
+  margin: auto;
+}
+
+/* 真实画布层：尺寸始终是原图像素，缩放只通过 CSS transform 作用在这一层 */
+.canvas-wrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: top left;
+  border: var(--line) solid var(--ink);
+  box-shadow: var(--shadow-lg);
+  background: #fff;
+}
+
+#baseCanvas,
+#overlayCanvas {
+  display: block;
+}
+#overlayCanvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  cursor: crosshair;
+}
+
+.text-input {
+  position: absolute;
+  z-index: 10;
+  min-width: 120px;
+  padding: 2px 4px;
+  border: var(--line) dashed var(--pig-pink-deep);
+  background: rgba(255, 255, 255, 0.9);
+  font-size: 20px;
+  line-height: 1.2;
+  resize: none;
+  outline: none;
+}
+.text-input.hidden {
+  display: none;
+}
+
+.empty-tip {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 38%;
+  text-align: center;
+  color: var(--ink-soft);
+  font-size: 13px;
+  font-weight: 600;
+  margin: 0;
+}
+.empty-tip[data-icon]::before {
+  display: block;
+  width: 40px;
+  height: 40px;
+  margin: 0 auto 10px;
+  opacity: 0.5;
+}
+
+.statusbar {
+  flex: 0 0 auto;
+  padding: 7px 14px;
+  font-size: 12px;
+  color: var(--ink-soft);
+  background: var(--card);
+  border-top: var(--line) solid var(--ink);
+}
