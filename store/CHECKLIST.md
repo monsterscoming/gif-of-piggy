@@ -1,6 +1,6 @@
 # GIF of Piggy 上架进度清单
 
-更新日期：2026-12-24 ｜ 当前版本：0.6.1 ｜ 产品名：**GIF of Piggy**（2026-12-24 由 GIF Hunter 更名，文件名前缀 `GIFOfPiggy`）
+更新日期：2026-12-25 ｜ 当前版本：0.6.1 ｜ 状态：**已上架 Microsoft Edge 加载项商店**（2026-12-25 确认）｜ 产品名：**GIF of Piggy**（2026-12-24 由 GIF Hunter 更名，文件名前缀 `GIFOfPiggy`）
 
 ---
 
@@ -91,7 +91,7 @@ Chrome 提交流程类似：Developer Dashboard → New item → 上传同一个
 
 ### 5. 可选项
 
-- **manifest 描述语言**：当前 `manifest.json` 的 `description` 是中文，Edge 商店的简短描述会直接展示它。如果主要面向英文用户，可改成英文（记得同步 `store-listing.md` 并重新 `python store/pack.py`）。
+- **manifest 描述语言**：已由 `_locales/en` 与 `_locales/zh_CN` 本地化（manifest 里 `name`/`description` 用 `__MSG_ext_name__` / `__MSG_ext_description__` 占位符），改简短描述时改对应 `messages.json` 再重打包即可。
 - **截图编辑器与 GIF 编辑器能力对齐**（非上架阻塞）：目前只有 GIF 编辑器支持「选中已有标注移动 / 缩放 / 改属性」，截图编辑器暂未覆盖；文案已在 `store-listing.md` 中避免夸大。
 
 ---
@@ -110,7 +110,32 @@ Chrome 提交流程类似：Developer Dashboard → New item → 上传同一个
 
 ---
 
-## 四、文件索引
+## 四、已上架与后续版本更新流程
+
+**已上架**：v0.6.1（2026-12-25 确认），商店页 2 种语言（English / 简体中文）。
+
+每次更新按下面走（**手动上传流程**，推荐先用这个）：
+
+1. 改代码 → 本地 `edge://extensions` 加载「解压缩的扩展」自测。
+2. 改 `manifest.json` 的 `version`（如 `0.6.1` → `0.6.2`，必须是比已上架版本更高的新号，不能重复用）。
+3. （可选）更新 `store/store-listing.md` 的说明/版本记录；如有新功能，重拍 `store/screenshots/` 并到 Partner Center 更新对应语言的 Store listing。
+4. `python store/pack.py` → 生成 `dist/gif-of-piggy-v0.6.2.zip`（记得删旧 zip 或上传时选对新文件）。
+5. 本地自测 zip：解压后在 `edge://extensions` 加载，确认能用、无报错。
+6. （推荐）`git add -A && git commit && git push`，并建新的 GitHub Release（tag 如 v0.6.2，上传 zip）。
+7. Partner Center → Edge 扩展 → 选中 GIF of Piggy → 左侧 **Packages（包）** → 上传新 zip，等到包校验通过。
+8. 左侧 **Submit your extension**：认证说明可写本次更新要点（英文，如 "v0.6.2: bug fixes and stability improvements"）；若没改隐私/权限，Privacy 页沿用即可。
+9. 右上角 **Publish** → 状态变 In review → 审核通过后变 **In the store**，已安装用户会自动收到更新（浏览器会定期检查，最长约 24–48 小时推全量）。
+
+**注意**：
+- 任何新增权限 / 涉及数据处理的改动，要同步改 Privacy 页的权限理由与隐私政策（GitHub 上的隐私页），审核会更久。
+- 审核期间当前已上架版本仍在服务用户；想改正在审的内容要 **Cancel submission** 后重新 Publish（审核从头开始）。
+- 改商店名是大操作（name 在 manifest 的 `_locales/*/messages.json` 里），非必须别动。
+- 要加新商店语言：新增 `_locales/<locale>/messages.json` 后重新打包上传，Store listings 会出现该语言行。
+- 想以后自动化：Partner Center 左侧 **Publish API** 开启并生成 Client ID + API Key（约 72 天过期），配合 Extension overview 里的 Product ID（GUID）调用 `https://api.addons.microsoftedge.microsoft.com/v1/products/{productID}/submissions/draft/package` 上传并发布；可接 GitHub Actions。
+
+---
+
+## 五、文件索引
 
 ```
 gif-hunter/
