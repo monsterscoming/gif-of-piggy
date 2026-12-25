@@ -1,6 +1,6 @@
 # GIF of Piggy（v0.6 可运行版）
 
-GitHub 仓库：https://github.com/monsterscoming/gif-of-piggy ｜ 隐私政策：https://monsterscoming.github.io/gif-of-piggy-privacy/
+GitHub 仓库：https://github.com/monsterscoming/gif-of-piggy ｜ 商店页：https://microsoftedge.microsoft.com/addons/detail/fbjcfkfheejellmpjeimkieanadkgkfe ｜ 隐私政策：https://monsterscoming.github.io/gif-of-piggy-privacy/
 
 对应 PRD `docs/PRD-网页GIF录制与长截图插件-v1.0.md`（v1.5）的 M1~M3 核心流程，按"先做出来、再优化细节"的原则跑通端到端链路。**本地加载即可用，尚未提交商店。**（原名 GIF Hunter；2026-12-24 商标检索发现 USPTO 存在同名有效注册商标 `GIFHUNTER`，已更名为 **GIF of Piggy**。）
 

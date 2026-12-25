@@ -1,6 +1,6 @@
 # GIF of Piggy 上架进度清单
 
-更新日期：2026-12-25 ｜ 当前版本：0.6.1 ｜ 状态：**已上架 Microsoft Edge 加载项商店**（2026-12-25 确认）｜ 产品名：**GIF of Piggy**（2026-12-24 由 GIF Hunter 更名，文件名前缀 `GIFOfPiggy`）
+更新日期：2026-12-25 ｜ 当前版本：0.6.1 ｜ 状态：**已上架 Microsoft Edge 加载项商店**（2026-12-25 确认）｜ 商店页：https://microsoftedge.microsoft.com/addons/detail/fbjcfkfheejellmpjeimkieanadkgkfe （Store ID `0RDCKBZJ5THK`）｜ 产品名：**GIF of Piggy**（2026-12-24 由 GIF Hunter 更名，文件名前缀 `GIFOfPiggy`）
 
 ---
 
