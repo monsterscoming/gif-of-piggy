@@ -40,6 +40,10 @@
 - 联系入口目前用的是 **GitHub Issues**：https://github.com/monsterscoming/gif-of-piggy/issues （你的 GitHub 资料里没有公开邮箱，所以没有写邮箱）。
 - 如果以后想换成联系邮箱：同时改 `store/privacy-policy.md`、`docs/privacy/index.html` 两处。
 
+> ⚠️ **仓库合并后的两件待办（用户操作）**
+> 1. Partner Center → GIF of Piggy → **Privacy** 页 → Privacy policy URL 改为 `https://monsterscoming.github.io/gif-of-piggy/privacy/`（旧地址目前有跳转页兜底）→ 保存并 Publish。
+> 2. 上一步生效后，删除两个旧仓库：GitHub → `monsterscoming/gif-of-piggy-privacy` → Settings → Danger Zone → Delete this repository；`monsterscoming/gif-of-piggy-icon` 同样操作。（本机 token 没有 delete_repo 权限，需网页手动删）
+
 ---
 
 ## 二、还需要你补充的（按优先级）
