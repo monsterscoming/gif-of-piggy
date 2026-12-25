@@ -5,8 +5,16 @@ name: Release
 on:
   workflow_dispatch:
     inputs:
+      mode:
+        description: "full_release: bump+pack+commit+tag+release+publish. publish_existing_version: only re-pack the CURRENT manifest version and (re)try the Edge publish step, no bump/commit/tag/release."
+        required: true
+        default: full_release
+        type: choice
+        options:
+          - full_release
+          - publish_existing_version
       bump:
-        description: "Version bump"
+        description: "Version bump (only used when mode=full_release)"
         required: true
         default: patch
         type: choice
@@ -48,6 +56,7 @@ jobs:
 
       - name: Bump version and build package
         id: bump
+        if: ${{ inputs.mode == 'full_release' }}
         env:
           NOTES: ${{ inputs.notes }}
         run: |
@@ -56,7 +65,17 @@ jobs:
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
           echo "Built v$VERSION"
 
+      - name: Build package for existing version
+        id: pack_existing
+        if: ${{ inputs.mode == 'publish_existing_version' }}
+        run: |
+          VERSION=$(python -c "import json; print(json.load(open('manifest.json', encoding='utf-8'))['version'])")
+          python store/pack.py
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "Packed existing v$VERSION (no bump, no git changes)"
+
       - name: Commit, tag and push
+        if: ${{ inputs.mode == 'full_release' }}
         env:
           VERSION: ${{ steps.bump.outputs.version }}
           NOTES: ${{ inputs.notes }}
@@ -67,6 +86,7 @@ jobs:
           git push origin "HEAD:main" --tags
 
       - name: Create GitHub Release
+        if: ${{ inputs.mode == 'full_release' }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           VERSION: ${{ steps.bump.outputs.version }}
