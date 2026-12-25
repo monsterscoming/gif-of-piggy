@@ -145,6 +145,21 @@ Chrome 提交流程类似：Developer Dashboard → New item → 上传同一个
    - 提交后仍需等微软审核（In review → In the store），审核通过用户自动更新。
 4. 说明：API 只能上传包 + 发布，不能改商店文案/截图等元数据（改这些仍去 Partner Center 网页）；首次创建产品也只能在网页做（已完成）。
 
+### GitHub Actions 自动发布（工作流已配好）
+
+- `.github/workflows/ci.yml`：每次 push 到 `main` 或开 PR 自动跑「manifest 校验 + 试打包 + Python/JS 语法检查」，有问题在 Actions 页面标红，当版本管理门禁用。
+- `.github/workflows/release.yml`：在 GitHub 仓库页面 → **Actions** → 左侧 **Release** → **Run workflow** 填表单：
+  - `bump`：`patch` / `minor` / `major`
+  - `notes`：更新说明（同时作为 GitHub Release 说明与 Edge 认证 Notes）
+  - `publish_to_edge`：勾选 = 同时上传并发布到 Edge 商店；取消 = 只升版本、打 tag、发 GitHub Release
+  自动执行：升版本 → 打包 → commit + tag + push → 建 GitHub Release 并附 zip → 调 Edge API 上传/轮询/发布（提交后变 In review，之后等审核）。
+- **首次使用前**在 GitHub 仓库 **Settings → Secrets and variables → Actions → New repository secret** 添加 3 个 secret（名字必须与下面一致）：
+  - `EDGE_CLIENT_ID`
+  - `EDGE_API_KEY`（约 72 天过期，过期后在这里更新即可）
+  - `EDGE_PRODUCT_ID`
+  三个值在 Partner Center 获取：Microsoft Edge 程序 → 左栏 **Publish API**（Client ID / API key，点 `Create API credentials`）；**Product ID** 在扩展的 Extension overview → Extension identity 里。
+- 两种方式任选：本地 `python store/release.py --notes "..."`（需本地建 `store/publish.env`），或在 GitHub Actions 页面点 Run workflow（需配置上面 3 个 secret）。
+
 ---
 
 ## 五、文件索引

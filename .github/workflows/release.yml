@@ -1,0 +1,86 @@
+name: Release
+
+# 在 GitHub 仓库页面：Actions → Release → Run workflow
+# 选择版本提升类型（patch/minor/major）、填写更新说明（同时作为 Edge 认证 Notes）、是否同步发布到 Edge 商店。
+on:
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: "Version bump"
+        required: true
+        default: patch
+        type: choice
+        options:
+          - patch
+          - minor
+          - major
+      notes:
+        description: "Release notes (also used as Edge certification notes)"
+        required: true
+        default: "Maintenance update"
+      publish_to_edge:
+        description: "Also upload & publish to Microsoft Edge Add-ons"
+        required: true
+        default: true
+        type: boolean
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Configure git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Bump version and build package
+        id: bump
+        env:
+          NOTES: ${{ inputs.notes }}
+        run: |
+          python store/release.py --bump "${{ inputs.bump }}" --notes "$NOTES" --skip-git --skip-edge
+          VERSION=$(python -c "import json; print(json.load(open('manifest.json', encoding='utf-8'))['version'])")
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "Built v$VERSION"
+
+      - name: Commit, tag and push
+        env:
+          VERSION: ${{ steps.bump.outputs.version }}
+          NOTES: ${{ inputs.notes }}
+        run: |
+          git add -A
+          git commit -m "release: v${VERSION} - ${NOTES}" || echo "nothing to commit"
+          git tag "v${VERSION}"
+          git push origin "HEAD:main" --tags
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSION: ${{ steps.bump.outputs.version }}
+          NOTES: ${{ inputs.notes }}
+        run: |
+          gh release create "v${VERSION}" "dist/gif-of-piggy-v${VERSION}.zip" \
+            --title "GIF of Piggy v${VERSION}" \
+            --notes "$NOTES"
+
+      - name: Publish to Microsoft Edge Add-ons
+        if: ${{ inputs.publish_to_edge }}
+        env:
+          EDGE_CLIENT_ID: ${{ secrets.EDGE_CLIENT_ID }}
+          EDGE_API_KEY: ${{ secrets.EDGE_API_KEY }}
+          EDGE_PRODUCT_ID: ${{ secrets.EDGE_PRODUCT_ID }}
+          NOTES: ${{ inputs.notes }}
+        run: python store/release.py --publish-only --notes "$NOTES"

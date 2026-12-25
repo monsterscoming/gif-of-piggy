@@ -229,10 +229,28 @@ def main() -> int:
     parser.add_argument("--skip-git", action="store_true", help="do not commit/tag/push")
     parser.add_argument("--no-push", action="store_true", help="commit & tag locally but do not push")
     parser.add_argument("--skip-edge", action="store_true", help="do not call the Edge Add-ons API")
+    parser.add_argument("--publish-only", action="store_true", help="do not bump/pack/git; only upload existing dist zip and publish to Edge")
     args = parser.parse_args()
 
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
     old_ver = manifest["version"]
+
+    if args.publish_only:
+        zip_path = ROOT / "dist" / f"gif-of-piggy-v{old_ver}.zip"
+        notes = args.notes.strip() or f"Version {old_ver} update"
+        print(f"[publish-only] version {old_ver}, package dist/{zip_path.name}, notes: {notes}")
+        if not zip_path.is_file():
+            print(f"[error] zip not found: {zip_path} (run pack first)")
+            return 1
+        env = read_env()
+        missing = [k for k in ("EDGE_CLIENT_ID", "EDGE_API_KEY", "EDGE_PRODUCT_ID") if not env[k]]
+        if missing:
+            print("[error] missing Edge API credentials: " + ", ".join(missing))
+            return 1
+        if not edge_release(env, zip_path, notes):
+            return 1
+        print(f"[done] v{old_ver} published to Edge Add-ons (In review).")
+        return 0
     if args.version:
         if not re.fullmatch(r"\d+(\.\d+){1,3}", args.version):
             print(f"[error] invalid version: {args.version}")
