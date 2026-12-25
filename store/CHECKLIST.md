@@ -1,6 +1,10 @@
 # GIF of Piggy 上架进度清单
 
-更新日期：2026-12-25 ｜ 当前版本：0.6.1 ｜ 状态：**已上架 Microsoft Edge 加载项商店**（2026-12-25 确认）｜ 商店页：https://microsoftedge.microsoft.com/addons/detail/fbjcfkfheejellmpjeimkieanadkgkfe （Store ID `0RDCKBZJ5THK`）｜ 产品名：**GIF of Piggy**（2026-12-24 由 GIF Hunter 更名，文件名前缀 `GIFOfPiggy`）
+更新日期：2026-12-25 ｜ 当前版本：0.7.0（提交中）｜ 状态：**已上架 Microsoft Edge 加载项商店，v0.7.0 更新已通过 GitHub Actions 自动化流程提交审核**（2026-12-25）｜ 商店页：https://microsoftedge.microsoft.com/addons/detail/fbjcfkfheejellmpjeimkieanadkgkfe （Store ID `0RDCKBZJ5THK`）｜ 产品名：**GIF of Piggy**（2026-12-24 由 GIF Hunter 更名，文件名前缀 `GIFOfPiggy`）
+
+> ℹ️ **v0.7.0 本次更新内容**：① 隐私政策链接迁移到合并后的单仓库地址（`https://monsterscoming.github.io/gif-of-piggy/privacy/`）；② 新增「自由裁剪」工具（截图编辑器 + GIF 编辑器均支持，手机相册式交互）。两项合并为一次提交，减少审核次数。提交方式：GitHub Actions `Release` workflow 一键完成"升版本号 → 打包 → git 提交推送 → 建 GitHub Release → 调 Edge Publish API 上传并提交审核"全流程（这是该自动化流程第一次在真实正式提交上使用）。
+>
+> ⚠️ **待办**：审核通过、商店页确认已显示 v0.7.0 后，再执行历史遗留的"删除两个旧 GitHub 仓库"操作（`gif-of-piggy-privacy`、`gif-of-piggy-icon`）；商店截图/宣传素材暂未更新为裁剪功能的新界面，非阻塞项，有空再补。
 
 ---
 

@@ -4,6 +4,7 @@
     <meta charset="utf-8" />
     <title data-i18n="editor.pageTitle">GIF of Piggy · 截图标注</title>
     <link rel="stylesheet" href="../lib/theme.css" />
+    <link rel="stylesheet" href="../lib/crop-ui.css" />
     <link rel="stylesheet" href="editor.css" />
   </head>
   <body>
@@ -19,6 +20,7 @@
         <button class="tool-btn" data-tool="arrow" data-icon="arrow" title="箭头" data-i18n-title="tool.arrowTitle" data-i18n="tool.arrow">箭头</button>
         <button class="tool-btn" data-tool="text" data-icon="text" title="文字：点击画布输入，Enter 确认" data-i18n-title="tool.textTitle" data-i18n="tool.text">文字</button>
         <button class="tool-btn" data-tool="mosaic" data-icon="mosaic" title="马赛克：拖拽选区遮挡敏感信息" data-i18n-title="tool.mosaicTitle" data-i18n="tool.mosaic">马赛克</button>
+        <button class="tool-btn" data-tool="crop" data-icon="crop" title="裁剪：拖动边框选定要保留的画面范围" data-i18n-title="tool.cropTitle" data-i18n="tool.crop">裁剪</button>
       </div>
 
       <span class="divider"></span>
@@ -62,6 +64,8 @@
         <button id="downloadBtn" class="primary-btn" data-icon="download" title="下载 PNG" data-i18n-title="editor.downloadTitle" data-i18n="editor.download">下载</button>
       </div>
     </header>
+
+    <div id="cropBar" class="crop-bar hidden"></div>
 
     <main class="canvas-area" id="canvasArea">
       <div class="canvas-sizer" id="canvasSizer">

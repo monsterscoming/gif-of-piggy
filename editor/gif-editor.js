@@ -7,6 +7,7 @@
 import { GIFEncoder, quantize, applyPalette } from "../lib/gifenc.esm.js";
 import { loadSettings, sanitizeFilenamePart } from "../lib/settings.js";
 import { initI18n, t, watchLanguage } from "../lib/i18n.js";
+import { createCropController } from "../lib/crop-tool.js";
 
 await initI18n();
 
@@ -53,6 +54,8 @@ const exportBtn = $("exportBtn");
 const exportFrameBtn = $("exportFrameBtn");
 const rawWebmBtn = $("rawWebmBtn");
 
+const cropBarEl = $("cropBar");
+
 const playBtn = $("playBtn");
 const timeLabel = $("timeLabel");
 const frameLabel = $("frameLabel");
@@ -67,8 +70,12 @@ const overlayCtx = overlayCanvas.getContext("2d");
 // ---------- 状态 ----------
 let pending = null; // { gifDataUrl, webmDataUrl, gifSize, webmSize, durationMs, frameCount, filenameBase }
 let decoder = null;
-let frameW = 0;
+let frameW = 0; // 当前工作帧尺寸（裁剪后会变小，含义等同于 frames vs allFrames 的"当前工作集"）
 let frameH = 0;
+let origFrameW = 0; // 解码器实际输出的原始帧尺寸，恒定不变，仅用于定位解码后的整帧画面
+let origFrameH = 0;
+let cropOffsetX = 0; // 当前工作帧左上角相对"原始解码帧"左上角的偏移（裁剪累计量）
+let cropOffsetY = 0;
 
 let allFrames = []; // 原始帧 [{ id, origIndex, delay(ms), thumb(dataURL) }]
 let frames = []; // 当前时间轴帧 [{ id, origIndex, delay, thumb }]
@@ -157,9 +164,78 @@ function outName() {
   return name;
 }
 
+// ---------- 裁剪（对全部帧统一生效，手机相册式拖拽边框） ----------
+// 设计：frameW/frameH 始终代表"当前工作帧尺寸"（和 frames vs allFrames 的"当前工作集"是同一思路），
+// 裁剪只是把它改小；真正解码出来的原始帧（origFrameW/origFrameH）尺寸不变，只在三处"画原始帧"的
+// 地方用 cropOffsetX/Y 定位。已有标注的坐标在确认裁剪时整体平移一次，此后无需做任何特殊处理——
+// 对标注的增删查改、撤销重做、导出合成来说，裁剪后的帧和"天生就这么大"的帧没有任何区别。
+function shiftOp(op, dx, dy) {
+  if (!dx && !dy) return op;
+  switch (op.type) {
+    case "pen":
+      return { ...op, points: (op.points || []).map((p) => ({ x: p.x + dx, y: p.y + dy })) };
+    case "rect":
+    case "mosaic":
+    case "text":
+      return { ...op, x: op.x + dx, y: op.y + dy };
+    case "arrow":
+      return { ...op, x1: op.x1 + dx, y1: op.y1 + dy, x2: op.x2 + dx, y2: op.y2 + dy };
+    default:
+      return op;
+  }
+}
+
+const cropCtl = createCropController({
+  host: previewWrap,
+  barHost: cropBarEl,
+  getZoom: () => previewScale,
+  t,
+  onConfirm: (rect) => applyCrop(rect),
+  onCancel: () => {},
+});
+
+function openCrop() {
+  if (!decoder || !frames.length || exporting) return;
+  stopPlayback();
+  commitPendingText();
+  if (selectedOpIndex >= 0) {
+    selectedOpIndex = -1;
+    overlayCtx.clearRect(0, 0, frameW, frameH);
+    syncToolbarToSelectedOp();
+  }
+  cropCtl.open(frameW, frameH);
+}
+
+function applyCrop(rect) {
+  if (rect.x === 0 && rect.y === 0 && rect.w === frameW && rect.h === frameH) return; // 没有实际变化
+  pushOpsSnapshot();
+  ops = ops.map((op) => shiftOp(op, -rect.x, -rect.y));
+  cropOffsetX += rect.x;
+  cropOffsetY += rect.y;
+  frameW = rect.w;
+  frameH = rect.h;
+  previewCanvas.width = frameW;
+  previewCanvas.height = frameH;
+  overlayCanvas.width = frameW;
+  overlayCanvas.height = frameH;
+
+  refreshSizePresetLabels();
+  if (sizePreset.value === "original") applySizePreset("original");
+  zoomMode = "fit";
+  layoutPreview();
+  renderPreview();
+  scheduleEstimate();
+  setPanelStatus(t("gifEditor.cropApplied", { w: frameW, h: frameH }), "ok");
+}
+
 // ---------- 工具栏交互 ----------
 document.querySelectorAll(".tool-btn").forEach((btn) => {
   btn.addEventListener("click", () => {
+    if (btn.dataset.tool === "crop") {
+      openCrop();
+      return;
+    }
+    if (cropCtl.isOpen()) return; // 裁剪模式下必须先确认或取消，避免叠加状态
     document.querySelectorAll(".tool-btn").forEach((b) => b.classList.remove("active"));
     btn.classList.add("active");
     currentTool = btn.dataset.tool;
@@ -276,8 +352,10 @@ async function init() {
     for (let i = 0; i < total; i++) {
       const { image } = await decoder.decode({ frameIndex: i });
       if (i === 0) {
-        frameW = image.displayWidth;
-        frameH = image.displayHeight;
+        frameW = origFrameW = image.displayWidth;
+        frameH = origFrameH = image.displayHeight;
+        cropOffsetX = 0;
+        cropOffsetY = 0;
         thumbCanvas.width = Math.max(1, Math.round((thumbH * frameW) / frameH));
         thumbCanvas.height = thumbH;
       }
@@ -360,6 +438,7 @@ function applyPreviewZoom(next) {
   previewSizer.style.width = `${frameW * previewScale}px`;
   previewSizer.style.height = `${frameH * previewScale}px`;
   zoomLabel.textContent = `${Math.round(previewScale * 100)}%`;
+  cropCtl.notifyZoomChanged();
 }
 
 function layoutPreview() {
@@ -440,7 +519,7 @@ async function renderPreview() {
   }
 
   previewCtx.clearRect(0, 0, frameW, frameH);
-  previewCtx.drawImage(image, 0, 0, frameW, frameH);
+  previewCtx.drawImage(image, -cropOffsetX, -cropOffsetY, origFrameW, origFrameH);
   image.close();
 
   drawOps(previewCtx, frame.id);
@@ -455,7 +534,7 @@ async function renderPreview() {
 async function drawCompositedFrame(ctx, frame) {
   const { image } = await decoder.decode({ frameIndex: frame.origIndex });
   ctx.clearRect(0, 0, frameW, frameH);
-  ctx.drawImage(image, 0, 0, frameW, frameH);
+  ctx.drawImage(image, -cropOffsetX, -cropOffsetY, origFrameW, origFrameH);
   image.close();
   drawOps(ctx, frame.id);
 }
@@ -782,7 +861,7 @@ async function renderBaseWithoutSelected(opIndex) {
       return;
     }
     previewCtx.clearRect(0, 0, frameW, frameH);
-    previewCtx.drawImage(image, 0, 0, frameW, frameH);
+    previewCtx.drawImage(image, -cropOffsetX, -cropOffsetY, origFrameW, origFrameH);
     image.close();
   } catch (err) {
     // 解码失败就沿用当前画面，不中断拖拽
@@ -1057,39 +1136,69 @@ function setExportGuardLocked(locked) {
   }
 }
 
+// 快照不仅存 ops，还带上当前帧尺寸 / 裁剪偏移——这样裁剪本身也能被 Ctrl+Z 撤销，
+// 和"ops 数组整体替换"是同一套机制，不需要给裁剪单独维护一条撤销栈。
+function snapshotState() {
+  return {
+    ops: structuredClone(ops),
+    frameW,
+    frameH,
+    cropOffsetX,
+    cropOffsetY,
+  };
+}
+
+function restoreState(snap) {
+  ops = snap.ops;
+  frameW = snap.frameW;
+  frameH = snap.frameH;
+  cropOffsetX = snap.cropOffsetX;
+  cropOffsetY = snap.cropOffsetY;
+  previewCanvas.width = frameW;
+  previewCanvas.height = frameH;
+  overlayCanvas.width = frameW;
+  overlayCanvas.height = frameH;
+}
+
 function pushOpsSnapshot() {
-  undoStack.push(structuredClone(ops));
+  undoStack.push(snapshotState());
   if (undoStack.length > MAX_OPS_UNDO) undoStack.shift();
   redoStack = [];
   updateUndoButtons();
 }
 
 undoBtn.addEventListener("click", () => {
-  if (exporting || !undoStack.length) return;
+  if (exporting || !undoStack.length || cropCtl.isOpen()) return;
   stopPlayback();
   commitPendingText();
-  redoStack.push(structuredClone(ops));
-  ops = undoStack.pop();
+  redoStack.push(snapshotState());
+  restoreState(undoStack.pop());
   selectedOpIndex = -1; // ops 数组整体被替换，旧下标可能已失效
   updateUndoButtons();
+  refreshSizePresetLabels();
+  zoomMode = "fit";
+  layoutPreview();
   renderPreview();
   scheduleEstimate();
 });
 
 redoBtn.addEventListener("click", () => {
-  if (exporting || !redoStack.length) return;
+  if (exporting || !redoStack.length || cropCtl.isOpen()) return;
   stopPlayback();
   commitPendingText();
-  undoStack.push(structuredClone(ops));
-  ops = redoStack.pop();
+  undoStack.push(snapshotState());
+  restoreState(redoStack.pop());
   selectedOpIndex = -1;
   updateUndoButtons();
+  refreshSizePresetLabels();
+  zoomMode = "fit";
+  layoutPreview();
   renderPreview();
   scheduleEstimate();
 });
 
 clearOpsBtn.addEventListener("click", () => {
-  if (exporting) return;
+  if (exporting || cropCtl.isOpen()) return;
   if (!ops.length) {
     setPanelStatus(t("gifEditor.noOps"));
     return;
@@ -1412,7 +1521,7 @@ function onFrameClick(i, e) {
 }
 
 function deleteSelectedFrames() {
-  if (exporting) return;
+  if (exporting || cropCtl.isOpen()) return;
   stopPlayback();
   commitPendingText();
   const sel = [...selected].sort((a, b) => a - b);
@@ -1437,7 +1546,7 @@ function deleteSelectedFrames() {
 }
 
 function trimToSelectedFrames() {
-  if (exporting) return;
+  if (exporting || cropCtl.isOpen()) return;
   stopPlayback();
   commitPendingText();
   const sel = [...selected].sort((a, b) => a - b);
@@ -1463,7 +1572,7 @@ function trimToSelectedFrames() {
 }
 
 function resetFrames() {
-  if (exporting) return;
+  if (exporting || cropCtl.isOpen()) return;
   stopPlayback();
   commitPendingText();
   frames = allFrames.map((f) => ({ ...f }));
@@ -1850,7 +1959,7 @@ async function doDownload(url, filename) {
 }
 
 exportBtn.addEventListener("click", async () => {
-  if (exporting || !decoder || frames.length === 0) return;
+  if (exporting || !decoder || frames.length === 0 || cropCtl.isOpen()) return;
   stopPlayback();
   commitPendingText();
 
@@ -1908,7 +2017,7 @@ exportBtn.addEventListener("click", async () => {
 });
 
 exportFrameBtn.addEventListener("click", async () => {
-  if (exporting || !decoder || frames.length === 0) return;
+  if (exporting || !decoder || frames.length === 0 || cropCtl.isOpen()) return;
   stopPlayback();
   commitPendingText();
   try {
@@ -1946,6 +2055,11 @@ window.addEventListener("keydown", (e) => {
   const tag = el && el.tagName;
   const typing = tag === "TEXTAREA" || tag === "INPUT" || tag === "SELECT";
   if (el === textInput) return;
+  if (e.key === "Escape" && cropCtl.isOpen()) {
+    e.preventDefault();
+    cropCtl.close();
+    return;
+  }
 
   const mod = e.ctrlKey || e.metaKey;
   if (mod && e.key.toLowerCase() === "z") {

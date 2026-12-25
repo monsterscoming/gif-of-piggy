@@ -138,6 +138,7 @@ html, body {
 [data-icon="play"]::before     { -webkit-mask-image: url("../assets/icons/play.svg");     mask-image: url("../assets/icons/play.svg"); }
 [data-icon="pause"]::before    { -webkit-mask-image: url("../assets/icons/pause.svg");    mask-image: url("../assets/icons/pause.svg"); }
 [data-icon="crop"]::before     { -webkit-mask-image: url("../assets/icons/crop.svg");     mask-image: url("../assets/icons/crop.svg"); }
+[data-icon="frames-keep"]::before { -webkit-mask-image: url("../assets/icons/frames-keep.svg"); mask-image: url("../assets/icons/frames-keep.svg"); }
 [data-icon="restore"]::before  { -webkit-mask-image: url("../assets/icons/restore.svg");  mask-image: url("../assets/icons/restore.svg"); }
 [data-icon="heart"]::before    { -webkit-mask-image: url("../assets/icons/heart.svg");    mask-image: url("../assets/icons/heart.svg"); }
 

@@ -3,6 +3,7 @@
 // 撤销/重做采用「区域级快照」而非整图快照，避免长截图（可能几千像素高）撑爆内存。
 import { sanitizeFilenamePart } from "../lib/settings.js";
 import { initI18n, t, watchLanguage } from "../lib/i18n.js";
+import { createCropController } from "../lib/crop-tool.js";
 
 await initI18n();
 
@@ -32,6 +33,7 @@ const zoomFitBtn = document.getElementById("zoomFitBtn");
 const zoomActualBtn = document.getElementById("zoomActualBtn");
 const zoomLabel = document.getElementById("zoomLabel");
 const filenameInput = document.getElementById("filenameInput");
+const cropBarEl = document.getElementById("cropBar");
 
 const MAX_UNDO = 30;
 let undoStack = []; // { x, y, w, h, before: ImageData }
@@ -56,6 +58,7 @@ function applyZoom(next) {
   canvasSizer.style.width = `${imgW * zoom}px`;
   canvasSizer.style.height = `${imgH * zoom}px`;
   zoomLabel.textContent = `${Math.round(zoom * 100)}%`;
+  cropCtl.notifyZoomChanged();
 }
 
 // 以某个屏幕坐标（默认视口中心）为锚点缩放，缩放后锚点仍停在鼠标下
@@ -128,9 +131,57 @@ window.addEventListener("resize", () => {
   canvasSizer.style.height = `${imgH * zoom}px`;
 });
 
+// ---- 裁剪工具（手机相册式：拖拽边框选区 + 确认后物理裁剪画布） ----
+const cropCtl = createCropController({
+  host: canvasWrapper,
+  barHost: cropBarEl,
+  getZoom: () => zoom,
+  t,
+  onConfirm: (rect) => applyCrop(rect),
+  onCancel: () => {},
+});
+
+function openCrop() {
+  if (!imageLoaded) return;
+  commitPendingText();
+  cropCtl.open(imgW, imgH);
+}
+
+// 裁剪对"当前画布内容"（含已有标注）生效，和手机相册"先拍/编辑、再裁剪"的语义一致；
+// 裁剪后画布物理尺寸变化，旧的区域级撤销快照坐标系已不适用，直接清空撤销栈，
+// 同时把"清空标注"用的原图快照也换成裁剪后的版本（否则点清空会把图放大回裁剪前的尺寸）。
+function applyCrop(rect) {
+  if (rect.x === 0 && rect.y === 0 && rect.w === imgW && rect.h === imgH) return; // 没有实际变化
+  const cropped = document.createElement("canvas");
+  cropped.width = rect.w;
+  cropped.height = rect.h;
+  cropped.getContext("2d").drawImage(baseCanvas, rect.x, rect.y, rect.w, rect.h, 0, 0, rect.w, rect.h);
+
+  imgW = rect.w;
+  imgH = rect.h;
+  baseCanvas.width = imgW;
+  baseCanvas.height = imgH;
+  overlayCanvas.width = imgW;
+  overlayCanvas.height = imgH;
+  baseCtx.drawImage(cropped, 0, 0);
+
+  undoStack = [];
+  redoStack = [];
+  updateUndoRedoButtons();
+  originalImageDataUrl = cropped.toDataURL("image/png");
+
+  applyZoom(getFitWidthZoom());
+  setStatus(t("editor.cropApplied", { w: imgW, h: imgH }));
+}
+
 // ---- 工具栏交互 ----
 document.querySelectorAll(".tool-btn").forEach((btn) => {
   btn.addEventListener("click", () => {
+    if (btn.dataset.tool === "crop") {
+      openCrop();
+      return;
+    }
+    if (cropCtl.isOpen()) return; // 裁剪模式下必须先确认或取消，避免叠加状态
     document.querySelectorAll(".tool-btn").forEach((b) => b.classList.remove("active"));
     btn.classList.add("active");
     currentTool = btn.dataset.tool;
@@ -217,6 +268,7 @@ function updateUndoRedoButtons() {
 }
 
 undoBtn.addEventListener("click", () => {
+  if (cropCtl.isOpen()) return;
   const entry = undoStack.pop();
   if (!entry) return;
   const afterSnapshot = snapshotRegion(entry);
@@ -226,6 +278,7 @@ undoBtn.addEventListener("click", () => {
 });
 
 redoBtn.addEventListener("click", () => {
+  if (cropCtl.isOpen()) return;
   const entry = redoStack.pop();
   if (!entry) return;
   baseCtx.putImageData(entry.after, entry.x, entry.y);
@@ -234,7 +287,7 @@ redoBtn.addEventListener("click", () => {
 });
 
 clearBtn.addEventListener("click", () => {
-  if (!originalImageDataUrl) return;
+  if (!originalImageDataUrl || cropCtl.isOpen()) return;
   if (!confirm(t("editor.confirmClear"))) return;
   const img = new Image();
   img.onload = () => {
@@ -528,6 +581,11 @@ window.addEventListener("mouseup", (e) => {
 // ---- 键盘快捷键 ----
 window.addEventListener("keydown", (e) => {
   if (document.activeElement === textInput) return;
+  if (e.key === "Escape" && cropCtl.isOpen()) {
+    e.preventDefault();
+    cropCtl.close();
+    return;
+  }
   const mod = e.ctrlKey || e.metaKey;
   if (mod && e.key.toLowerCase() === "z") {
     e.preventDefault();
@@ -553,6 +611,7 @@ function setStatus(text) {
 }
 
 downloadBtn.addEventListener("click", async () => {
+  if (cropCtl.isOpen()) return;
   commitPendingText();
   const filename = currentOutputName();
   const dataUrl = baseCanvas.toDataURL("image/png");
@@ -565,6 +624,7 @@ downloadBtn.addEventListener("click", async () => {
 });
 
 copyBtn.addEventListener("click", async () => {
+  if (cropCtl.isOpen()) return;
   commitPendingText();
   try {
     const blob = await new Promise((resolve) => baseCanvas.toBlob(resolve, "image/png"));
