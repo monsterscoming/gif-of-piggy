@@ -133,6 +133,18 @@ Chrome 提交流程类似：Developer Dashboard → New item → 上传同一个
 - 要加新商店语言：新增 `_locales/<locale>/messages.json` 后重新打包上传，Store listings 会出现该语言行。
 - 想以后自动化：Partner Center 左侧 **Publish API** 开启并生成 Client ID + API Key（约 72 天过期），配合 Extension overview 里的 Product ID（GUID）调用 `https://api.addons.microsoftedge.microsoft.com/v1/products/{productID}/submissions/draft/package` 上传并发布；可接 GitHub Actions。
 
+### 自动发布脚本：`store/release.py`（已写好，可直接用）
+
+一条命令跑完「升版本号 → 打包 → git commit + tag + push → 调 Edge Update REST API 上传并发布」：
+
+1. 在 Partner Center 获取 3 个值：**Publish API** 页的 `Client ID` 与新建的 `API key`（约 72 天过期）、Extension overview → Extension identity 的 `Product ID`（小写 GUID）。
+2. 复制 `store/publish.env.example` 为 `store/publish.env`，把 3 个值填进去（该文件已 gitignore，不会被提交）。也可以直接用系统环境变量 `EDGE_CLIENT_ID` / `EDGE_API_KEY` / `EDGE_PRODUCT_ID`。
+3. 发版：
+   - `python store/release.py --notes "v0.6.2: bug fixes"` → 自动升 patch 版本（0.6.1→0.6.2）、打包、commit+tag+push、上传 zip、轮询校验、提交发布（状态变 In review）
+   - `--bump minor` / `--bump major` 或 `--version 0.7.0` 指定版本；`--skip-git` 不碰 git；`--no-push` 只本地 commit；`--skip-edge` 只打包+git；`--dry-run` 只打印计划不改任何东西。
+   - 提交后仍需等微软审核（In review → In the store），审核通过用户自动更新。
+4. 说明：API 只能上传包 + 发布，不能改商店文案/截图等元数据（改这些仍去 Partner Center 网页）；首次创建产品也只能在网页做（已完成）。
+
 ---
 
 ## 五、文件索引

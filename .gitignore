@@ -1,6 +1,9 @@
 # 打包产物（由 store/pack.py 生成）
 dist/
 
+# 本地发布凭据（不要提交）
+store/publish.env
+
 # 临时 / 编辑器缓存
 *.miora
 .DS_Store
