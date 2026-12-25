@@ -1,10 +1,10 @@
 # GIF of Piggy 上架进度清单
 
-更新日期：2026-12-25 ｜ 当前版本：0.7.0（提交中）｜ 状态：**已上架 Microsoft Edge 加载项商店，v0.7.0 更新已通过 GitHub Actions 自动化流程提交审核**（2026-12-25）｜ 商店页：https://microsoftedge.microsoft.com/addons/detail/fbjcfkfheejellmpjeimkieanadkgkfe （Store ID `0RDCKBZJ5THK`）｜ 产品名：**GIF of Piggy**（2026-12-24 由 GIF Hunter 更名，文件名前缀 `GIFOfPiggy`）
+更新日期：2026-12-25 ｜ 当前版本：0.8.0（GitHub Release 已建，Edge 商店提交待补发）｜ 状态：**已上架 Microsoft Edge 加载项商店；v0.8.0 的 GitHub 侧发布（tag/Release/打包）已通过 GitHub Actions 自动化流程完成，Edge 商店提交这一步因 secrets 读取异常失败，待修复后重新提交**（2026-12-25）｜ 商店页：https://microsoftedge.microsoft.com/addons/detail/fbjcfkfheejellmpjeimkieanadkgkfe （Store ID `0RDCKBZJ5THK`）｜ 产品名：**GIF of Piggy**（2026-12-24 由 GIF Hunter 更名，文件名前缀 `GIFOfPiggy`）
 
-> ℹ️ **v0.7.0 本次更新内容**：① 隐私政策链接迁移到合并后的单仓库地址（`https://monsterscoming.github.io/gif-of-piggy/privacy/`）；② 新增「自由裁剪」工具（截图编辑器 + GIF 编辑器均支持，手机相册式交互）。两项合并为一次提交，减少审核次数。提交方式：GitHub Actions `Release` workflow 一键完成"升版本号 → 打包 → git 提交推送 → 建 GitHub Release → 调 Edge Publish API 上传并提交审核"全流程（这是该自动化流程第一次在真实正式提交上使用）。
+> ℹ️ **v0.8.0 本次更新内容**（原计划 0.7.0，因 workflow 的 `--bump minor` 在远程已是 0.7.0 的基础上又自动升了一次，最终定格为 0.8.0，内容不变）：① 隐私政策链接迁移到合并后的单仓库地址（`https://monsterscoming.github.io/gif-of-piggy/privacy/`）；② 新增「自由裁剪」工具（截图编辑器 + GIF 编辑器均支持，手机相册式交互）。两项合并为一次提交，减少审核次数。提交方式：GitHub Actions `Release` workflow 一键完成"升版本号 → 打包 → git 提交推送 → 建 GitHub Release → 调 Edge Publish API 上传并提交审核"全流程（这是该自动化流程第一次在真实正式提交上使用，GitHub 侧步骤全部成功，仅 Edge Publish API 一步失败）。
 >
-> ⚠️ **待办**：审核通过、商店页确认已显示 v0.7.0 后，再执行历史遗留的"删除两个旧 GitHub 仓库"操作（`gif-of-piggy-privacy`、`gif-of-piggy-icon`）；商店截图/宣传素材暂未更新为裁剪功能的新界面，非阻塞项，有空再补。
+> ⚠️ **待办**：① 修复 `EDGE_CLIENT_ID`/`EDGE_API_KEY`/`EDGE_PRODUCT_ID` 三个 repo secrets 读取为空的问题（已确认是空字符串被当作 secret 内容写入，而非 secrets 不存在），重新正确写入后用 `store/release.py --publish-only` 补上 Edge 商店提交这一步；② 审核通过、商店页确认已显示 v0.8.0 后，再执行历史遗留的"删除两个旧 GitHub 仓库"操作（`gif-of-piggy-privacy`、`gif-of-piggy-icon`）；③ 商店截图/宣传素材暂未更新为裁剪功能的新界面，非阻塞项，有空再补。
 
 ---
 
