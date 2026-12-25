@@ -9,9 +9,9 @@
 | 项目 | 位置 | 状态 |
 |---|---|---|
 | 隐私政策（文字源稿，中英双语） | `store/privacy-policy.md` | ✅ 已写好 |
-| 隐私政策（网页版，自包含无外部资源） | `store/privacy-site/index.html` | ✅ 已写好 |
-| 隐私政策在线地址（GitHub Pages） | https://monsterscoming.github.io/gif-of-piggy-privacy/ | ✅ **已上线，HTTP 200** |
-| 隐私政策仓库（同时可作问题反馈入口） | https://github.com/monsterscoming/gif-of-piggy-privacy | ✅ 已创建，公开仓库，Issues 可提 |
+| 隐私政策（网页版，自包含无外部资源） | `docs/privacy/index.html` | ✅ 已写好 |
+| 隐私政策在线地址（GitHub Pages） | https://monsterscoming.github.io/gif-of-piggy/privacy/ | ✅ **已上线，HTTP 200** |
+| 问题反馈入口（GitHub Issues） | https://github.com/monsterscoming/gif-of-piggy/issues | ✅ 用主仓库的 Issues |
 | 商店文案：简短描述 / 详细描述（中英） | `store/store-listing.md` 第二、三节 | ✅ 已写好 |
 | 权限理由（7 项，中英双语） | `store/store-listing.md` 第五节 | ✅ 已写好 |
 | 单一用途声明 / 远程代码声明 | `store/store-listing.md` 第四节、第六节 | ✅ 已写好 |
@@ -20,7 +20,7 @@
 | 待上传的 zip 包 | `dist/gif-of-piggy-v0.6.1.zip`（59 个文件，291.4 KB，含 `_locales`） | ✅ 已生成 |
 | GitHub 仓库（扩展源码，公开） | https://github.com/monsterscoming/gif-of-piggy | ✅ 已推送 v0.6.1；最新 Release 附带 `gif-of-piggy-v0.6.1.zip`：https://github.com/monsterscoming/gif-of-piggy/releases/tag/v0.6.1 |
 | 正式图标（像素风小猪，用户提供） | `icons/icon16…256.png`（11 档尺寸），256 源稿 `store/icon-256.png` | ✅ 已按最近邻由 256 源稿生成 16/20/24/28/32/40/48/64/96/128/256 共 11 档并在 manifest 登记（原占位图弃用） |
-| 图标全套源文件（SVG、暗色版、v2/v3 归档、生成脚本、spec） | https://github.com/monsterscoming/gif-of-piggy-icon | ✅ 已上传到 GitHub（公开仓库） |
+| 图标全套源文件（SVG、暗色版、v2/v3 归档、生成脚本、spec） | `design/icon/`（https://github.com/monsterscoming/gif-of-piggy/tree/main/design/icon ） | ✅ 已并入主仓库（原 `gif-of-piggy-icon` 独立仓库待删） |
 | 界面中英文切换（设置页 → 常规 → 界面语言） | `lib/i18n.js` + 各页面 `data-i18n` | ✅ 已实现并实测（中/英初始渲染 + 设置页切换实时生效） |
 | 设置页打赏入口（微信 / 支付宝收款码） | `settings/settings.html` + `assets/donate/` | ✅ 已实现；✅ 真实收款码已替换（由你的两张海报裁剪：wechat 507×507、alipay 713×713） |
 | 名称 / 商标检索（已完成，现名通过） | `store/name-check.md` | ✅ 现名 **GIF of Piggy**：两店无同名 + USPTO 无同名/近似商标；原名 GIF Hunter 因同名美国注册商标已弃用 |
@@ -36,9 +36,9 @@
 
 ### 隐私政策维护说明
 
-- 在线页面 = GitHub 仓库 `gif-of-piggy-privacy` 根目录的 `index.html`，改仓库里的文件即可，Pages 会自动重建（约 1 分钟）。
-- 联系入口目前用的是 **GitHub Issues**：https://github.com/monsterscoming/gif-of-piggy-privacy/issues （你的 GitHub 资料里没有公开邮箱，所以没有写邮箱）。
-- 如果以后想换成联系邮箱：同时改 `store/privacy-policy.md`、`store/privacy-site/index.html` 和 GitHub 仓库里的 `index.html` 三处。
+- 在线页面 = 主仓库 `docs/privacy/index.html`（GitHub Pages 源 = `main` 分支 `/docs` 目录），改这里的文件即可，Pages 约 1 分钟自动重建；地址 https://monsterscoming.github.io/gif-of-piggy/privacy/ 。旧地址 `monsterscoming.github.io/gif-of-piggy-privacy/` 暂时做了跳转页，待 Partner Center 里的隐私政策链接更新后即可删除旧仓库。
+- 联系入口目前用的是 **GitHub Issues**：https://github.com/monsterscoming/gif-of-piggy/issues （你的 GitHub 资料里没有公开邮箱，所以没有写邮箱）。
+- 如果以后想换成联系邮箱：同时改 `store/privacy-policy.md`、`docs/privacy/index.html` 两处。
 
 ---
 
@@ -81,7 +81,7 @@ Edge 提交流程：
 1. Partner Center → Edge 扩展 → 新建提交 → 上传 `dist/gif-of-piggy-v0.6.1.zip`（**必须 0.6.1 及以上**：旧包没有 `_locales`，商店识别不到简体中文语言，无法添加中文详情页）。
 2. 商店列表信息（名称、简短描述、详细描述、分类、语言）按 `store/store-listing.md` 第一至三节粘贴。
 3. 截图用第 2 步准备的素材，图标用替换后的正式图标。
-4. 隐私政策链接填：`https://monsterscoming.github.io/gif-of-piggy-privacy/`
+4. 隐私政策链接填：`https://monsterscoming.github.io/gif-of-piggy/privacy/`
 5. 权限理由逐项粘贴 `store/store-listing.md` 第五节（7 个权限：`activeTab` `scripting` `tabCapture` `offscreen` `downloads` `storage` `clipboardWrite`）。
 6. 数据披露问卷按第六节：全部选「不收集 / 否」，远程代码选「否」。
 7. 单一用途说明粘贴第四节。
@@ -102,7 +102,7 @@ Chrome 提交流程类似：Developer Dashboard → New item → 上传同一个
 - [x] `assets/donate/wechat.png` 与 `assets/donate/alipay.png` 已换成真实收款码（由提供海报裁剪）
 - [ ] 设置页切换到 English / 简体中文后，popup、设置页、两个编辑器文案都正确
 - [x] 已运行 `python store/pack.py`，`dist/gif-of-piggy-v0.6.1.zip` 为最新
-- [ ] 在浏览器里打开 https://monsterscoming.github.io/gif-of-piggy-privacy/ ，中英文都能正常显示
+- [ ] 在浏览器里打开 https://monsterscoming.github.io/gif-of-piggy/privacy/ ，中英文都能正常显示
 - [ ] 商店文案中没有「最」「第一」「唯一」等绝对化用语
 - [x] 商店截图 4 张已准备（`store/screenshots/`，1280×800，v0.6 像素风界面）
 - [ ] 提交页面的权限理由 7 项都填了

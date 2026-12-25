@@ -1,8 +1,8 @@
 # GIF of Piggy（v0.6 可运行版）
 
-GitHub 仓库：https://github.com/monsterscoming/gif-of-piggy ｜ 商店页：https://microsoftedge.microsoft.com/addons/detail/fbjcfkfheejellmpjeimkieanadkgkfe ｜ 隐私政策：https://monsterscoming.github.io/gif-of-piggy-privacy/
+GitHub 仓库：https://github.com/monsterscoming/gif-of-piggy ｜ 商店页：https://microsoftedge.microsoft.com/addons/detail/fbjcfkfheejellmpjeimkieanadkgkfe ｜ 隐私政策：https://monsterscoming.github.io/gif-of-piggy/privacy/
 
-对应 PRD `docs/PRD-网页GIF录制与长截图插件-v1.0.md`（v1.5）的 M1~M3 核心流程，按"先做出来、再优化细节"的原则跑通端到端链路。**本地加载即可用，尚未提交商店。**（原名 GIF Hunter；2026-12-24 商标检索发现 USPTO 存在同名有效注册商标 `GIFHUNTER`，已更名为 **GIF of Piggy**。）
+对应 PRD `docs/PRD-网页GIF录制与长截图插件-v1.0.md`（v1.5）的 M1~M3 核心流程，按"先做出来、再优化细节"的原则跑通端到端链路。**已上架 Microsoft Edge 加载项商店（v0.6.1）**：https://microsoftedge.microsoft.com/addons/detail/fbjcfkfheejellmpjeimkieanadkgkfe （原名 GIF Hunter；2026-12-24 商标检索发现 USPTO 存在同名有效注册商标 `GIFHUNTER`，已更名为 **GIF of Piggy**。）
 
 **v0.6 新增（上架前视觉改版）**：整体 UI 改为**像素风**，与正式图标（像素小猪）同一套视觉语言——
 1. **共享设计令牌 `lib/theme.css`**：取色自图标（墨色 `#2b2128` / 浅粉 `#ffc9d4` / 深粉 `#f28c93`），2px 实线描边 + 硬投影 + 按下位移的像素按钮质感，四页面统一直角与色板；另扩展成功绿 / 危险红 / 警示黄语义色。
@@ -158,9 +158,9 @@ gif-hunter/
 
 ## 六、上架资料（store/）
 
-- **隐私政策（已上线）**：https://monsterscoming.github.io/gif-of-piggy-privacy/ ，仓库 https://github.com/monsterscoming/gif-of-piggy-privacy ，本地源稿 `store/privacy-policy.md` 与 `store/privacy-site/index.html`。
+- **隐私政策（已上线）**：https://monsterscoming.github.io/gif-of-piggy/privacy/ ，仓库 https://github.com/monsterscoming/gif-of-piggy ，本地源稿 `store/privacy-policy.md` 与 `docs/privacy/index.html`。
 - **商店文案 / 权限理由 / 数据披露答案 / 单一用途**：`store/store-listing.md`。
 - **打包**：`python store/pack.py` → 生成 `dist/gif-of-piggy-v0.6.1.zip`（只含运行时文件，自动校验 manifest 与图标引用）；GitHub Releases 同步提供下载。
-- **图标**：`icons/` 已是正式图标（像素风小猪；256×256 源稿 `store/icon-256.png`）。图标全套源文件（SVG / 暗色版 / v2、v3 归档 / 生成脚本 / 设计说明）在 https://github.com/monsterscoming/gif-of-piggy-icon 。
+- **图标**：`icons/` 已是正式图标（像素风小猪；256×256 源稿 `store/icon-256.png`）。图标全套源文件（SVG / 暗色版 / v2、v3 归档 / 生成脚本 / 设计说明）在 https://github.com/monsterscoming/gif-of-piggy/tree/main/design/icon 。
 - **名称 / 商标检索报告**：`store/name-check.md`（现名 **GIF of Piggy** 经两店 + USPTO 检索无同名冲突；原名称 GIF Hunter 因 USPTO 存在同名有效注册商标 `GIFHUNTER` 已弃用，旧检索记录保留在报告后半部分）。
-- **剩余待办与提交流程**：`store/CHECKLIST.md`（当前仅剩商店截图、开发者账号注册与提审由你本人完成）。
+- **上架状态与后续更新流程**：`store/CHECKLIST.md`。

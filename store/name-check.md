@@ -22,7 +22,7 @@
 
 - 扩展显示名 / 商店名：`GIF of Piggy`
 - 默认文件名前缀（设置页可改）：`GIFOfPiggy`（文件名不含空格，如 `GIFOfPiggy_录制_标题_时间.gif`）
-- 隐私政策地址 / 仓库：https://monsterscoming.github.io/gif-of-piggy-privacy/ ｜ https://github.com/monsterscoming/gif-of-piggy-privacy
+- 隐私政策地址 / 仓库：https://monsterscoming.github.io/gif-of-piggy/privacy/ ｜ https://github.com/monsterscoming/gif-of-piggy
 - 本地目录与 PRD 文件名仍保留 `gif-hunter`（不影响用户可见内容，暂不重命名目录）
 
 ---

@@ -12,8 +12,8 @@
 | 简短描述（manifest 已用，≤132 字符） | 一键整页长截图 + 网页操作录制为 GIF/WebM。零特权（不使用 debugger）、零上传、零网络请求。 | Full-page screenshots and tab recording to GIF/WebM. No debugger permission, no uploads, no network requests. |
 | 建议分类（Edge） | 开发者工具 / 生产力 | Developer tools / Productivity |
 | 建议分类（Chrome） | Developer Tools | Developer Tools |
-| 支持页面 / 支持链接 | https://github.com/monsterscoming/gif-of-piggy-privacy/issues | 同左 |
-| 隐私政策链接 | https://monsterscoming.github.io/gif-of-piggy-privacy/ | 同左 |
+| 支持页面 / 支持链接 | https://github.com/monsterscoming/gif-of-piggy/issues | 同左 |
+| 隐私政策链接 | https://monsterscoming.github.io/gif-of-piggy/privacy/ | 同左 |
 | 语言 | 简体中文、English | — |
 
 > 商店的「简短描述」由 manifest.json 的 `description` 决定；当前 manifest 里是中文。如果面向国际用户，可以考虑把 manifest 的 description 改成英文，或保持中文（Edge 商店会展示 manifest 的 description）。提交前再确认一次。

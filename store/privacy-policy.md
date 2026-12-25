@@ -57,7 +57,7 @@ GIF of Piggy（以下简称"本扩展"）是一款在 Microsoft Edge / Google Ch
 
 ### 六、联系方式
 
-如对本隐私政策有疑问，请通过 GitHub 提交 Issue：https://github.com/monsterscoming/gif-of-piggy-privacy/issues
+如对本隐私政策有疑问，请通过 GitHub 提交 Issue：https://github.com/monsterscoming/gif-of-piggy/issues
 
 ---
 
@@ -112,4 +112,4 @@ If the Extension's data practices change, we will update this page and its effec
 
 ### 6. Contact
 
-If you have questions about this Privacy Policy, please open an issue on GitHub: https://github.com/monsterscoming/gif-of-piggy-privacy/issues
+If you have questions about this Privacy Policy, please open an issue on GitHub: https://github.com/monsterscoming/gif-of-piggy/issues
